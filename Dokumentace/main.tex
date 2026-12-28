@@ -324,6 +324,7 @@ Matice A a B se poté rovnaji parciálním derivací funkcí $F_1$ a $F_2$ v pra
 
 
 \subsection{Lineární numerický model v přírůstkových souřadnicích}
+\label{sbsc:mat_stav_pred}
 Náš pracovní bod pro vytvoření numerického modelu je definovaný vstupy:
 $$Q_{10} = 60\%$$
 $$Q_{20} = 80\%$$
@@ -405,9 +406,262 @@ Pro ověření statického chování reálné soustavy TCLab jsme provedli měř
 Naměřené statické charakteristiky obou těles potvrzují nelineární chování soustavy. V první polovině je nárůst teplot větší, ale při výšším výkonu nárůst teplot zpomaluje a to z důvodu rostoucích ztrát vyzařováním ($\propto T^4$).
     
 Rozdíly mezi chováním reálného systému a matematickým modelem jsou způsobeny zjednodušeními při modelování -- například zanedbáním vedení tepla přes společnou desku plošných spojů, chyby mohli vzniknout ale take rozdíly mezi teoretickými a skutečnými parametry přestupu tepla ($U$, $\varepsilon$) a odchylkami v účinnosti převodu výkonu topných článků ($\alpha_1, \alpha_2$).
+\newpage
+\subsection{Výpočet přenosové funkce z obou vstupů na
+zvolený výstup}
+Pro získání přenosové funkce modelu je nutné dosadit matice stavového předpisu (viz kapitola \ref{sbsc:mat_stav_pred}) do vztahu:
+\begin{equation}
+    F(s) = C\cdot(sI-A)^{-1}\cdot B,
+\end{equation}
+kde podle požadavků zadání je matice C ve tvaru:
+\begin{equation*}
+    \mathbf{C} = \begin{bmatrix} 1 & 0 \end{bmatrix}
+\end{equation*}
+Po dosazení matic stavového předpisu
+\begin{equation*}
+    \mathbf{F} = \begin{bmatrix} \frac{(50,0\cdot(10000,0s + 91,0))}{(10^{8}s^2 + 1,82\cdot10^{6}s + 6837,0)} & \frac{1406,0}{(1,0\cdot10^{8}s^2 + 1,82\cdot10^{6}s + 6837,0)}\end{bmatrix} = \begin{bmatrix}F_1 & F_2\end{bmatrix}
+\end{equation*}
+Jednotlivé přenosové funkce lze dále zjednodušit.
+\begin{equation*}
+    F_1(s) = \frac{(50.0\cdot(10000,0s + 91,0))}{(10^{8}s^2 + 1,82\cdot10^{6}s + 6837.0)} = \frac{0,005(s+0,0091)}{(s+0,0129)(s+0,0053)}
+\end{equation*}
+\begin{equation*}
+    F_2(s)= \frac{1406,0}{(10^{8}s^2 + 1,82\cdot10^{6}s + 6837,0)} = \frac{1,406\cdot10^{-5}}{(s+0,0129)(s+0,0053)}
+\end{equation*}
+Přenosová funkce lze následovně obecně zapsat
+\begin{equation*}
+    F(s) = \frac{a_{(s)}}{b_{(s)}}.
+\end{equation*}
+Nuly jsou kořeny čitatele pro které platí
+\begin{equation}
+    a(s) = 0,
+\end{equation}
+a póly jsou kořeny jmenovatele, pro které platí
+\begin{equation}
+    b(s) = 0.
+\end{equation}
+Statické zesílení systému je dáno limitou
+\begin{equation*}
+    K = \lim_{s \to 0} F(s) = F(0).
+\end{equation*} 
+Z definicí lze určit finální numerické hodnoty obou přenosových funkcí.
+Přenosová funkce $F_1$ má dva póly $p_{11} = -0,0129$ a $p_{12} = -0,0053$, jednu nulu $n_{11} = -0,0091$ a statické zesílení $K_1 = 0,6655$. Přenosová funkce $F_2$ má póly $p_{21} = -0,0129$, $p_{22} = -0,0053$, žádné nuly a statické zesílení $K_{2} = 0,2056$
+
+\subsection{Impulsní a přechodová funkce $F_1(s)$}
+Impulsní funkce je odezva systému na Diracův impuls při nulových počátečních podmínkách. Funkci získáme z přenosové funkce $F_1$ pomocí zpětné Laplaceovy transformace s využitím rozkladu na parciální zlomky.
+\begin{equation*}
+    h_{(t)} = \mathcal{L}^{-1}{F_1(s)}
+\end{equation*}
+\begin{equation*}
+    \begin{gathered}   
+        F_1 = \frac{0,005(s+0,0091)}{(s+0,0129)(s+0,0053)} = \frac{a}{(s+0,0129)} + \frac{b}{(s+0,0053)}\\
+        0,005s = as + bs\\
+        0,005\cdot0,0091 = 0,0053a + 0,0129b
+    \end{gathered}
+\end{equation*}
+Po vyřešení dvou rovnic o dvou neznámých získáme konstanty a,b:
+\begin{equation*}
+    a = b = 0,0025
+\end{equation*}
+Nyní lze dosadit do $F_1$ a provést zpětnou Laplaceovu transformaci.
+\begin{equation*}
+    \begin{gathered}
+    F_1 = \frac{0,0025}{(s+0,0129)} + \frac{0,0025}{(s+0,0053)}\\
+    h(t) = \mathcal{L}^{-1}\left\{F_1(s)\right\} = \mathcal{L}^{-1}\left\{\frac{0,0025}{(s+0,0129)}\right\} + \mathcal{L}^{-1}\left\{\frac{0,0025}{(s+0,0053)}\right\}\\
+    h(t) = 0,0025\cdot(e^{-0,0129t}+e^{-0,0053t})
+    \end{gathered}
+\end{equation*}
+Přechodová funkce je odezva systému na jednotkový skok v nulových počátečních podmínkách.
+\begin{equation*}
+    \begin{gathered}
+        H(s) = Y(s) = F_1(s) \cdot U(s)=F_1(s) \cdot \frac{1}{s}\\
+        H(s) = \frac{0,005(s+0,0091)}{(s+0,0129)(s+0,0053)s} = \frac{a}{s+0,0129} + \frac{b}{s+0,0053} + \frac{c}{s}\\
+        H(s) = -\frac{0,1938}{s+0,0129} - \frac{0,4717}{s+0,0053} + \frac{0,6655}{s}\\
+        g(t) = \mathcal{L}^{-1}\left\{H(s)\right\} \\
+        g(t) = 0,6655-0,1938\cdot e^{-0,0129t}-0,4717\cdot e^{-0,0053t}
+    \end{gathered}
+\end{equation*}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/3_e.pdf}
+    \caption{Porovnání průběhu vypočtených funkcí s numerickou simulací v MATLABu}
+    \label{fig:3_e}
+\end{figure}
+Průběhy vypočtené impulsní a přechodové funkce se přesně shodují s jejich simulovanými průběhy v prostředí MATLAB (viz obrázek \ref{fig:3_e}).
+
+\newpage
+
+\subsection{Vnitřní popis pro $F_1(s)$ ve Frobeniově a Jordanovo normální formě}
+\subsubsection{Vnitřní popis ve Frobeniově stavové reprezentaci}
+Frobeniova stavová reprezentace umožňuje jednoduchý přechod mezi vnitřním a vnějším popisem lineárních systémů s relativním řádem větším nebo rovným 1. Matice lze sestavit přímo z koeficientů čitatele $F_1(s)$. Jelikož $F_1(s)$ je ryzí, přímá vazba $D_f = 0$.
+\begin{equation*}
+    F_1(s) = \frac{0,005\cdot(s+0,0091)}{(s+0,0129)(s+0,0053)} = \frac{0,005s+4,55\cdot10^{-5}}{s^2 + 0,0182s + 6,837\cdot10^{-5}}
+\end{equation*}
+
+\begin{equation*}
+    \mathbf{A_f} = \begin{bmatrix} 0 & 1 \\ -a_0& -a_1\end{bmatrix} =\begin{bmatrix} 0 & 1 \\ -6,837\cdot10^{-5}& -0,0182\end{bmatrix}
+\end{equation*}
+\begin{equation*}
+    B_f = \begin{bmatrix} 0 \\ 1\end{bmatrix}
+\end{equation*}
+\begin{equation*}
+    C_f = \begin{bmatrix} b_0 & b_1\end{bmatrix} = \begin{bmatrix} 4,55\cdot10^{-5}&0,005\end{bmatrix}
+\end{equation*}
+Řiditelnost je vlastnost systému dosáhnout nulového koncového stavu při libovolném počátečním stavu v konečném čase. Lze ověřit výpočtem hodnosti matice řiditelnosti.
+\begin{equation*}
+    r_f = rank\begin{bmatrix} B_f & A_f B_f \end{bmatrix} = 2
+\end{equation*}
+Řiditelnost je u systému potvrzena jen tehdy, kdy hodnost matice řiditelnosti je rovna dimenzi vektoru stavu. Hodnost matice řiditelnosti je rovna dimenzi vektoru stavu, systém je tedy řiditelný .
+Pozorovatelnost je vlastnost systému rekonstrukce počátečního stavu při znalosti výstupů a vstupů za určitý časový interval. Lze obdobně jako řiditelnost určit pomocí hodnosti matice pozorovatelnosti.
+\begin{equation*}
+    p_f = rank\begin{bmatrix} C_f \\ C_f A_f\end{bmatrix} = 2
+\end{equation*}
+Hodnost matice pozorovatelnosti systému je rovna dimenzi vektoru stavu, systém je tedy pozorovatelný.
+
+Vnitřní stabilitu systému určují vlastní čísla matice dynamiky (A). Pokud jsou všechna vlastní čísla v levé komplexní polorovině, systém je vnitřně stabilní. Pokud je systém pozorovatelný, řiditelný a má vnitřní stabilitu je zaručena také vnější stabilita. 
+\begin{equation*}
+    \lambda_{f1,f2} = det(\lambda I - A_f) = 0
+\end{equation*}
+
+\begin{equation*}
+    \lambda_{f1} = - 0,0129
+\end{equation*}
+
+\begin{equation*}
+    \lambda_{f2} = - 0,0053
+\end{equation*}
+Všechna vlastní čísla se nacházejí v levé polorovině, systém má vnitřní stabilitu. Díky pozorovatelnosti a řiditelnosti lze také říci, že systém se vyznačuje také vnější stabilitou.
+\subsubsection{Vnitřní popis ve Jordanovo normální formě}
+Jordanova normální forma využívá diagonální matici vlastních čísel pro popis dynamiky systému. Protože $F_1(s)$ jen různé, ryze reálné póly, je matice A čistě diagonální a odpovídá rozkladu $F_1(s)$ na parciální zlomky.
+\begin{equation*}
+    F_1 = \frac{0,0025}{(s+0,0129)} + \frac{0,0025}{(s+0,0053)}
+\end{equation*}
+\begin{equation*}
+    A_j = \begin{bmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{bmatrix} = \begin{bmatrix} -0,0129 & 0 \\ 0 & -0,0053 \end{bmatrix}
+\end{equation*}
+Prvky matic $B_j$ a $C_j$ lze zvolit libovolně tak, aby platilo $c_{J,i}\,b_{J,i} = r_i$.
+\begin{equation*}
+    B_j = \begin{bmatrix}1\\ 1 \end{bmatrix}
+\end{equation*}
+\begin{equation*}
+    C_j = \begin{bmatrix} 0,0025 & 0,0025 \end{bmatrix}
+\end{equation*}
+\begin{equation*}
+    D_j = 0
+\end{equation*}
+\begin{equation*}
+    r_j = rank\begin{bmatrix} B_j & A_j B_j \end{bmatrix} = 2
+\end{equation*}
+\begin{equation*}
+    p_j = rank\begin{bmatrix} C_j \\ C_j A_j\end{bmatrix} = 2
+\end{equation*}
+\begin{equation*}
+    \lambda_{j1,j2} = det(\lambda I - A_j) = 0
+\end{equation*}
+\begin{equation*}
+    \lambda_{j1} = - 0,0053
+\end{equation*}
+\begin{equation*}
+    \lambda_{j2} = - 0,0129
+\end{equation*}
+Systém je řiditelný, pozorovatelný a stabilní. Oba popisy jsou vstupně-výstupně identické (viz obrázek \ref{fig:3_g}, velice malé odchylky jsou způsobeny zaokrouhlováním počítače), zachovávají stabilitu, řiditelnost a pozorovatelnost. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{graphs/3_g_por_pren_odezvy.pdf}
+    \caption{Srovnání obou popisů s modelem ve formě vnějšího popisu (přenosu)}
+    \label{fig:3_g}
+\end{figure}
+
+\subsection{Nyquistovo a Bodeho frekvenční charakteristiky $F_1(s)$}
+\subsubsection{Bodeho frekvenční charakteristiky}
+Bodeho frekvenční charakteristika zobrazuje závislosti amplitudového zesílení $\left|F1(j\omega)\right|$ a fázového posunu $\varphi(\omega)$ na úhlové frekvenci $\omega$ v podobě dvou grafů LAFCH a LFFCH. Vyjádříme frekvenční přenos z $F_1(s)$.
+\begin{equation*}
+    \begin{gathered}
+        F_1(s) = \frac{0,005\cdot(s+0,0091)}{(s+0,0129)(s+0,0053)}\\
+        F_1(j\omega) = 0,005\cdot\frac{(j\omega+0,0091)}{(j\omega+0,0129)(j\omega+0,0053)}
+    \end{gathered}
+\end{equation*}
+Sestavíme závislost amplitudy na frekvenci $\omega$.
+\begin{equation*}
+    \left|F_1(j\omega)\right| = 0,005\cdot\frac{\sqrt{\omega^2+0,0091^2}}{\sqrt{(\omega^2+0,0129^2)(\omega^2+0,0053^2)}}
+\end{equation*}
+Sestavíme závislost fázového posunu na frekvenci $\omega$. Protože všechny komplexní čísla leží v první kvadrantu, lze rovnou využít funkce $\text{arctg}$ bez dodatečné úpravy.
+\begin{equation*}
+    \varphi(\omega) = \text{arctg}(\frac{\omega}{0,0091})-\text{arctg}(\frac{\omega}{0,0129})-\text{arctg}(\frac{\omega}{0,0053})
+\end{equation*}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphs/3_h_bodeho_diag.pdf}
+    \caption{LAFCH horní část, LFFCH dolní část}
+    \label{fig:3_h_bode}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphs/3_h_nyq_diag.pdf}
+    \caption{Nyquistův diagram}
+    \label{fig:3_h_nyq}
+\end{figure}
+
+Lineární systém se vyznačuje tím že na harmonické vstupní odezvu má vždy stejný harmonický výstup s pozměněnou amplitudou a fázovým posunem. Na vstup ve tvaru $u_1(t) = sin(\omega_1 t)$ bude mi systém odezvu ve tvaru $y_1(t) = A_1 \cdot sin(\omega_1 t + \varphi_1)$
+\begin{table}[htbp]
+    \centering
+    \caption{Vybrané frekvence buzení a jejich příslušné vypočítané hodnoty}
+    \label{tab:frek_hodnoty}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        $\omega$ & $\left|F_1(j\omega)\right|$ & $\varphi(\omega)$ \\ \hline
+        [rad$\cdot s^{-1}$] & - & [$^\circ$]  \\ \hline
+        $10^{-3}$ & 0,6559 & -8,8465 \\ \hline
+        $10^{-2}$  & 0,3660 & -52,1612 \\ \hline
+        $10^{-1}$   & 0,0497 & -84,8152 \\ \hline
+        $10^{0} $    & 0,0050 & -89,4786 \\ \hline
+        \end{tabular}
+\end{table}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\textwidth]{graphs/3_h_u_vs_y.pdf}
+    \caption{Porovnání vstupního buzení $u(t)$ a simulace odezvy systému $y(t)$}
+    \label{fig:3_h_u_vs_y}
+\end{figure}
+\newpage
+Porovnáním ustálených průběhů odezev na harmonické buzení (viz obrázek \ref{fig:3_h_u_vs_y}) s hodnotami v tabulce 3 a v Bodeho (obrázek \ref{fig:3_h_bode}) i Nyquistově diagramu (obrázek \ref{fig:3_h_nyq}) lze potvrdit jejich vzájemnou shodu. S růstem úhlové frekvence dochází k poklesu amplitudy (až na zanedbatelnou hodnotu) a k růstu fázového zpoždění výstupu za vstupem (limitně se blížící k $-90^\circ$). Dále je patrný mírný pokles amplitud po prvním extrému průběhu. Tento jev je zapříčiněn přirozenou složkou odezvy, která se s postupem času stává zanedbatelnou.
+\section{Experimentální nastavení regulátoru}
+\subsection{Experimentální nastavení PI regulátoru}
+PI regulátor je složený ze dvou složek proporcionální, reagující proporčně k odchylce od chtěné teploty, a integrační reagující na dlouhodobou kumulaci chyby. Předpis přenosové funkce PI regulátoru lze obecně zapsat ve tvaru
+\begin{equation*}
+    F_R(s) = r_p + \frac{r_i}{s},
+\end{equation*}
+kde $r_p$ je zesílení proporcionální složky a $r_i$ je zesílení integrační složky. Podle zadání byl implementován v prostředí Simulink v podobě vestavěného bloku (viz obrázek \ref{fig:4_reg_smycka}). Při nastavování PI regulátoru je důležité rozhodnutí zda je prioritou minimalizace překmitu nebo rychlejší dosažení požadované hodnoty. V reálných podmínkách má topné těleso omezený výkon a nemohl by tedy v daném bodě zvýšit teplotu více něž, lze maximalním výkonem tělesa. Pro simulovaný regulátoru toto omezení výkonu zaručuje saturace, nastavena tak aby reprezentovala funkční rozmezí $Q_1$. Při experimentálním nastavování hodnot PI regulátoru bylo při nastavení $r_p = 15$ a $r_i = 0,05$ (viz obrázek \ref{g:4_spojene}) nalezeno řešení splňující podmínky zadání s překmitem $0,3 ^\circ\text{C}$ tj. 1,1\% relativně vůči změně požadavku a s přechodovým jevem dlouhým cca 80 až 90 sekund (2\% pásmo).
+
+Nastavení regulátoru není jednoznačné, je tedy možné najít optimálnější nastavení, které podmínky splňuje lépe. Požadovaná regulační teplota byla náhodně určena $t_{want} = 50 ^\circ$C
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{pic/4_PI_regulacni_smycka.png}
+    \caption{Zapojení regulační smyčky}
+    \label{fig:4_reg_smycka}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1.1\textwidth]{pic/4_model_s_PI_smyckou.png}
+    \caption{Upravený model s regulační smyčkou}
+    \label{fig:4_model_s_reg_smyckou}
+\end{figure}
 
 
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.85\textwidth]{graphs/4_a_spojene.pdf}
+    \caption{Průběh teploty $T_1$ a Výkonu $Q_1$ systému řízeného PI regulátorem}
+    \label{g:4_spojene}
+\end{figure}
+
+
+
+\clearpage
 \printbibliography
 \end{document}
-
-
