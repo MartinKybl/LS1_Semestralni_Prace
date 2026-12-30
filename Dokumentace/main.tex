@@ -634,7 +634,7 @@ PI regulátor je složený ze dvou složek proporcionální, reagující propor�
 \begin{equation*}
     F_R(s) = r_p + \frac{r_i}{s},
 \end{equation*}
-kde $r_p$ je zesílení proporcionální složky a $r_i$ je zesílení integrační složky. Podle zadání byl implementován v prostředí Simulink v podobě vestavěného bloku (viz obrázek \ref{fig:4_reg_smycka}). Při nastavování PI regulátoru je důležité rozhodnutí zda je prioritou minimalizace překmitu nebo rychlejší dosažení požadované hodnoty. V reálných podmínkách má topné těleso omezený výkon a nemohl by tedy v daném bodě zvýšit teplotu více něž, lze maximalním výkonem tělesa. Pro simulovaný regulátoru toto omezení výkonu zaručuje saturace, nastavena tak aby reprezentovala funkční rozmezí $Q_1$. Při experimentálním nastavování hodnot PI regulátoru bylo při nastavení $r_p = 15$ a $r_i = 0,05$ (viz obrázek \ref{g:4_spojene}) nalezeno řešení splňující podmínky zadání s překmitem $0,3 ^\circ\text{C}$ tj. 1,1\% relativně vůči změně požadavku a s přechodovým jevem dlouhým cca 80 až 90 sekund (2\% pásmo).
+kde $r_p$ je zesílení proporcionální složky a $r_i$ je zesílení integrační složky. Podle zadání byl implementován v prostředí Simulink v podobě vestavěného bloku (viz obrázek \ref{fig:4_reg_smycka}). Při nastavování PI regulátoru je důležité rozhodnutí zda je prioritou minimalizace překmitu nebo rychlejší dosažení požadované hodnoty. V reálných podmínkách má topné těleso omezený výkon a nemohl by tedy v daném bodě zvýšit teplotu více něž, lze maximalním výkonem tělesa. Pro simulovaný regulátoru toto omezení výkonu zaručuje saturace, nastavena tak aby reprezentovala funkční rozmezí $Q_1$. Při experimentálním nastavování hodnot PI regulátoru (na simulaci systému) bylo při nastavení $r_p = 15$ a $r_i = 0,05$ (viz obrázek \ref{g:4_spojene}) nalezeno řešení splňující podmínky zadání s překmitem $0,3 ^\circ\text{C}$ tj. 1,1\% relativně vůči změně požadavku a s přechodovým jevem dlouhým cca 80 až 90 sekund (2\% pásmo).
 
 Nastavení regulátoru není jednoznačné, je tedy možné najít optimálnější nastavení, které podmínky splňuje lépe. Požadovaná regulační teplota byla náhodně určena $t_{want} = 50 ^\circ$C
 
@@ -655,8 +655,8 @@ Nastavení regulátoru není jednoznačné, je tedy možné najít optimálněj�
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.85\textwidth]{graphs/4_a_spojene.pdf}
-    \caption{Průběh teploty $T_1$ a Výkonu $Q_1$ systému řízeného PI regulátorem}
+    \includegraphics[width=0.9\textwidth]{graphs/4_a_PI_realny.pdf}
+    \caption{Porovnání průběhu teploty $T_1$ a řízeného Výkonu $Q_1$ simulace a reálného modelu s implementovaným PI regulátorem}
     \label{g:4_spojene}
 \end{figure}
 
