@@ -22,21 +22,25 @@ out_4a = sim('mat_model_2_telesa_r.slx', 'StopTime', num2str(t_end));
 P = 1.8070; I = 0.02195;
 out_5b = sim('mat_model_2_telesa_r.slx', 'StopTime', num2str(t_end));
 
-figure(1); clf;
+fig1 = figure(1); clf;
+theme(fig1, 'light');
+set(fig1, 'Color', 'w');
+
 subplot(2,1,1); hold on; grid on;
+set(gca, 'Color', 'w');
 plot(out_4a.T_out_1.Time, out_4a.T_out_1.Data, 'r', 'LineWidth', 2);
 plot(out_5b.T_out_1.Time, out_5b.T_out_1.Data, 'b', 'LineWidth', 2);
 stairs([0 t_step_w t_end], [T_want_0_C T_want_1_C T_want_1_C], 'k--');
 legend('4a: T_1', '5b: T_1', 'w'); ylabel('Teplota [°C]');
 
 subplot(2,1,2); hold on; grid on;
+set(gca, 'Color', 'w');
 plot(out_4a.Q_in_out_1.Time, out_4a.Q_in_out_1.Data, 'r', 'LineWidth', 2);
 plot(out_5b.Q_in_out_1.Time, out_5b.Q_in_out_1.Data, 'b', 'LineWidth', 2);
 stairs([0 t_step_q2 t_end], [Q20 Q2_dist Q2_dist], 'k--');
 legend('4a: Q_1', '5b: Q_1', 'Q_2'); ylabel('Výkon [%]'); xlabel('Čas [s]');
-
 %% 2) Realne mereni (spust jednou s '4a', pak zmen na '5b')
-rezim = '4a';
+rezim = '5b';
 if strcmp(rezim, '4a'), P = 15;     I = 0.05;
 else,                   P = 1.8070; I = 0.02195;
 end
@@ -80,14 +84,19 @@ save(['mereni_5d_' rezim '.mat'], 'cas', 't1s', 'h1s', 'h2s', 'ws', 'P', 'I');
 d4 = load('mereni_5d_4a.mat');
 d5 = load('mereni_5d_5b.mat');
 
-figure(2); clf;
+fig = figure(2); clf;
+theme(fig, 'light');       % světlý motiv (bílé pozadí os a legendy, černý text)
+set(fig, 'Color', 'w');    % čistě bílé okolí kolem grafů
+
 subplot(2,1,1); hold on; grid on;
+set(gca, 'Color', 'w');    
 plot(d4.cas, d4.t1s, 'r', 'LineWidth', 1.5);
 plot(d5.cas, d5.t1s, 'b', 'LineWidth', 1.5);
 plot(d4.cas, d4.ws, 'k--', 'LineWidth', 1.2);
 legend('4a: T_1', '5b: T_1', 'w'); ylabel('Teplota [°C]');
 
 subplot(2,1,2); hold on; grid on;
+set(gca, 'Color', 'w');    
 plot(d4.cas, d4.h1s, 'r', 'LineWidth', 1.5);
 plot(d5.cas, d5.h1s, 'b', 'LineWidth', 1.5);
 plot(d4.cas, d4.h2s, 'k--', 'LineWidth', 1.2);
