@@ -678,18 +678,18 @@ Z obrázku~\ref{fig:5a_simulace} je vidět, že na začátku ohřevu reálná te
 Pro snazší popsání chování systému kolem pracovního bodu, byl z naměřených dat vybrán úsek $t \in [840, 2100]\,\mathrm{s}$, který začíná před prvním skokem. Data byly upraveny tak že od nich byly odečteny ustálené hodnoty před skokem, takže se pracovalo pouze se změnami výkonu a teploty ($\Delta Q_1, \Delta T_1$). Pomocí funkce \texttt{procest} v MATLABu byl z těchto dat následně určen model 2.~řádu s dopravním zpožděním (\texttt{P2D}):
 \begin{equation}
 \begin{aligned}
-    F_{\mathrm{P2D}}(s) &= \frac{K}{(T_1 s + 1)(T_2 s + 1)}\,e^{-T_d s} = \\
+    F_{\mathrm{P2D}}(s) &= \frac{K}{(\tau_1 s + 1)(\tau_2 s + 1)}\,e^{-\tau_d s} = \\
     &= \frac{0{,}6672}{(82{,}34s + 1)(82{,}12s + 1)}\,e^{-0{,}00s}
 \end{aligned}
 \label{eq:5a_p2d}
 \end{equation}
 
-Získané parametry modelu jsou statické zesílení $K = 0{,}6672\,^\circ\mathrm{C/\%}$, časové konstanty $T_1 = 82{,}34\,\mathrm{s}$ a $T_2 = 82{,}12\,\mathrm{s}$ a dopravní zpoždění $T_d = 0{,}00\,\mathrm{s}$. Soustava má dva téměř stejné záporné reálné póly $p_1 = -0{,}01215\,\mathrm{s}^{-1}$ a $p_2 = -0{,}01218\,\mathrm{s}^{-1}$, je tedy asymptoticky stabilní. Nulové dopravní zpoždění $T_d$ ukazuje, že pomalejší počáteční náběh teploty na snímači je dostatečně vystižen dvojicí sériově zapojených setrvačností. Pro skok $\Delta Q_1 = -20\,\%$ dává model ustálenou změnu teploty $\Delta T_{1,\infty} = K \cdot \Delta Q_1 = -13{,}34\,^\circ\mathrm{C}$.
+Získané parametry modelu jsou statické zesílení $K = 0{,}6672\,^\circ\mathrm{C/\%}$, časové konstanty $\tau_1 = 82{,}34\,\mathrm{s}$ a $\tau_2 = 82{,}12\,\mathrm{s}$ a dopravní zpoždění $\tau_d = 0{,}00\,\mathrm{s}$. Soustava má dva téměř stejné záporné reálné póly $p_1 = -0{,}01215\,\mathrm{s}^{-1}$ a $p_2 = -0{,}01218\,\mathrm{s}^{-1}$, je tedy asymptoticky stabilní. Nulové dopravní zpoždění $\tau_d$ ukazuje, že pomalejší počáteční náběh teploty na snímači je dostatečně vystižen dvojicí sériově zapojených setrvačností. Pro skok $\Delta Q_1 = -20\,\%$ dává model ustálenou změnu teploty $\Delta T_{1,\infty} = K \cdot \Delta Q_1 = -13{,}34\,^\circ\mathrm{C}$.
 
 \begin{figure}[!h]
     \centering
     \includegraphics[width=0.95\textwidth]{graphs/5a_porovnani.pdf}
-    \caption{Porovnání odezvy modelu P2D (\texttt{sys\_2}) s naměřenými přírůstkovými daty}
+    \caption{Porovnání odezvy modelu P2D s naměřenými přírůstkovými daty}
     \label{fig:5a_porovnani}
 \end{figure}
 
@@ -722,27 +722,30 @@ Původní model vystihuje dynamiku s přesností $\mathrm{FIT} = 70{,}40\,\%$ a 
 
 
 
-
 \subsection{Návrh PI regulátoru metodou GMK}
-
-Pro návrh regulátoru jsme vyšli z modelu $F_{\mathrm{P2D}}(s)$ z úkolu 5a. PI regulátor má tvar
+\label{sbsc:5b}
+Pro návrh regulátoru jsme vyšli z identifikovaného modelu $F_{\mathrm{P2D}}(s)$ z úkolu 5a. Kvůli přímé porovnatelnosti s úkolem 4a zachováváme paralelní tvar PI regulátoru, který současně používá blok \texttt{PID Controller} v prostředí Simulink i řídicí skript pro TCLab:
 \begin{equation}
-    R(s) = K_p \left(1 + \frac{1}{T_i s}\right) = K_p \frac{s + \frac{1}{T_i}}{s}.
+    F_R(s) = r_p + \frac{r_i}{s} = r_p \left(1 + \frac{1}{T_i s}\right) = r_p \frac{s + \frac{1}{T_i}}{s},
+    \qquad \text{kde } T_i = \frac{r_p}{r_i}.
+    \label{eq:5b_pi}
 \end{equation}
-Po zapojení do otevřené smyčky se soustavou vznikne přenos
-\begin{equation}
-    L(s) = R(s)F_{\mathrm{P2D}}(s)
-    = \frac{K_p K}{T_1 T_2} \cdot \frac{s + \frac{1}{T_i}}{s(s + a_1)(s + a_2)},
-\end{equation}
-kde $K = 0{,}6672\,^\circ\mathrm{C/\%}$, $a_1 = 1/T_1 = 0{,}01214\,\mathrm{s}^{-1}$ ($T_1 = 82{,}34\,\mathrm{s}$) a $a_2 = 1/T_2 = 0{,}01218\,\mathrm{s}^{-1}$ ($T_2 = 82{,}12\,\mathrm{s}$). Otevřená smyčka má tedy tři reálné póly soustavy a jeden pól v počátku a jednu reálnou nulu v bodě $s = -1/T_i$.
+Zesílení $r_p$ a $r_i$ mají stejný význam jako v úkolu 4a. Pomocná integrační časová konstanta $T_i$ vyjadřuje polohu nuly regulátoru $s = -1/T_i$ v metodě geometrického místa kořenů (GMK).
 
-Protože má $L(s)$ tři póly a jednu nulu, směřují dvě větve GMK do nekonečna po svislých asymptotách s těžištěm v bodě
+Po zapojení regulátoru do otevřené smyčky se soustavou vznikne přenos
+\begin{equation}
+    L(s) = F_R(s) F_{\mathrm{P2D}}(s)
+    = \frac{r_p K}{\tau_1 \tau_2} \cdot \frac{s + \frac{1}{T_i}}{s(s + a_1)(s + a_2)},
+\end{equation}
+kde $K = 0{,}6672\,^\circ\mathrm{C/\%}$, $a_1 = 1/\tau_1 = 0{,}01214\,\mathrm{s}^{-1}$ ($\tau_1 = 82{,}34\,\mathrm{s}$) a $a_2 = 1/\tau_2 = 0{,}01218\,\mathrm{s}^{-1}$ ($\tau_2 = 82{,}12\,\mathrm{s}$). Otevřená smyčka má tedy celkem tři reálné póly (dva póly soustavy $-a_1, -a_2$ a jeden pól v počátku) a jednu reálnou nulu v bodě $s = -1/T_i$.
+
+Protože rozdíl počtu pólů a nul činí $2$, směřují dvě větve GMK do nekonečna po svislých asymptotách s těžištěm v bodě
 \begin{equation}
     \sigma_a = \frac{\frac{1}{T_i} - (a_1 + a_2)}{2}.
 \end{equation}
-Z podmínky $\sigma_a = 0$ vychází kritická časová konstanta integrace
+Z podmínky $\sigma_a = 0$ vychází kritická integrační časová konstanta
 \begin{equation}
-    T_{i,\mathrm{krit}} = \frac{T_1 T_2}{T_1 + T_2} \approx 41{,}12\,\mathrm{s}.
+    T_{i,\mathrm{krit}} = \frac{\tau_1 \tau_2}{\tau_1 + \tau_2} \approx 41{,}11\,\mathrm{s}.
 \end{equation}
 
 \begin{figure}[!h]
@@ -753,22 +756,23 @@ Z podmínky $\sigma_a = 0$ vychází kritická časová konstanta integrace
 \end{figure}
 
 \begin{itemize}
-    \item \textbf{Nula vlevo ($T_i = 30\,\mathrm{s} < T_{i,\mathrm{krit}}$):} Těžiště asymptot leží v pravé polorovině ($\sigma_a \approx +0{,}0045\,\mathrm{s}^{-1}$). Větve se proto při vyšším zesílení míří doprava a překračují imaginární osu do nestabilní oblasti. 
-    \item \textbf{Nula uprostřed ($T_i = T_1 = 82{,}34\,\mathrm{s}$):} Nula regulátoru leží přímo na pólu $-a_1$. Zbylé dvě větve vycházejí z pólů $0$ a $-a_2$ a po sloučení míří podél asymptot. GMK nikdy nevstoupí do pravé poloroviny, takže smyčka je stabilní.
-    \item \textbf{Nula vpravo ($T_i = 150\,\mathrm{s} > T_1$):} Podobný případ jako u nuly uprostřed. Jeden pól jde do nuly a ostaní po setkání míří k asymptotám.
+    \item \textbf{Nula vlevo ($T_i = 30\,\mathrm{s} < T_{i,\mathrm{krit}}$):} Těžiště asymptot leží v pravé polorovině ($\sigma_a \approx +0{,}0045\,\mathrm{s}^{-1}$). Větve proto při vyšším zesílení míří doprava a překračují imaginární osu do nestabilní oblasti.
+    \item \textbf{Nula uprostřed ($T_i = \tau_1 = 82{,}34\,\mathrm{s}$):} Nula regulátoru leží přímo na pólu $-a_1$ a vykrátí se s ním. Zbylé dvě větve vycházejí z pólů $0$ a $-a_2$ a po sloučení míří podél svislé asymptoty v levé polorovině; smyčka tak zůstává stabilní pro jakékoli kladné zesílení.
+    \item \textbf{Nula vpravo ($T_i = 150\,\mathrm{s} > \tau_1$):} Podobný případ jako u nuly uprostřed. Jeden pól směřuje do nuly a ostatní se po setkání pohybují podél asymptot v levé polorovině.
 \end{itemize}
 
-Njvhodnější volbou je v tomto případě Nula uprostřed ($T_i = T_1 = 82{,}34\,\mathrm{s}$), kdy se nula vykrátí s jedním pólem a smyčka se chová jako systém 2.~řádu. Díky tomu zůstává stabilní pro jakékoli kladné zesílení. Posunutí nuly více doprava by sice mohlo odezvu zpočátku mírně zrychlit, ale blízko počátku by zůstal další pomalý pól, který by prodlužoval závěrečné ustálení teploty.
+Nejvhodnější volbou je nula uprostřed ($T_i = \tau_1 = 82{,}34\,\mathrm{s}$), kdy se nula regulátoru vykrátí s pomalejším pólem soustavy a uzavřená smyčka se chová jako systém 2.~řádu. Posunutí nuly více doprava by sice mohlo počáteční náběh mírně zrychlit, ale v blízkosti počátku by zůstal další pomalý pól, který by prodlužoval závěrečné ustálení teploty.
 
 \subsubsection{Výpočet parametrů a vyhodnocení uzavřené smyčky}
-
 Pro kompenzovaný systém 2.~řádu je poloha pólů určena požadovaným maximálním překmitem $M_p = 20\,\%$, kterému odpovídá poměrné tlumení
 \begin{equation}
     \zeta = \frac{-\ln(M_p/100)}{\sqrt{\pi^2 + \ln^2(M_p/100)}} \approx 0{,}456.
 \end{equation}
-Při pevné reálné části $\zeta \omega_n = \frac{1}{2T_2} = 0{,}00609\,\mathrm{s}^{-1}$ vychází vlastní úhlová frekvence $\omega_n = \frac{1}{2\zeta T_2} = 0{,}01335\,\mathrm{rad/s}$, zvolené póly uzavřené smyčky leží v bodech $s_{1,2} = -0{,}00609 \pm 0{,}01188\mathrm{i}\,\mathrm{s}^{-1}$ a odpovídající zesílení regulátoru je
+Při pevné reálné části $\zeta \omega_n = \frac{1}{2\tau_2} = 0{,}00609\,\mathrm{s}^{-1}$ vychází vlastní úhlová frekvence $\omega_n = \frac{1}{2\zeta \tau_2} = 0{,}01335\,\mathrm{rad/s}$ a zvolené póly uzavřené smyčky leží v bodech $s_{1,2} = -0{,}00609 \pm 0{,}01188\mathrm{i}\,\mathrm{s}^{-1}$. Po přepočtu zpět do paralelního tvaru z úkolu 4a (viz~\ref{eq:5b_pi}) vycházejí parametry regulátoru:
 \begin{equation}
-    K_p = \frac{\omega_n^2 T_1 T_2}{K} = 1{,}8070\,\%/^\circ\mathrm{C}, \qquad
+    r_p = \frac{\omega_n^2 \tau_1 \tau_2}{K} = 1{,}8070\,\%/^\circ\mathrm{C},
+    \qquad
+    r_i = \frac{r_p}{T_i} = \frac{1{,}8070}{82{,}34} \approx 0{,}02195\,\%/(^\circ\mathrm{C}\cdot\mathrm{s}).
 \end{equation}
 
 \begin{figure}[!h]
@@ -780,7 +784,7 @@ Při pevné reálné části $\zeta \omega_n = \frac{1}{2T_2} = 0{,}00609\,\math
 
 \begin{table}[!h]
     \centering
-    \begin{tabular}{|l|c|c|}
+    \begin{tabular}{|l|c|}
         \hline
         \textbf{Index} & \textbf{Dosažená hodnota} \\ \hline
         Zesílení $g_m$ & $\infty$ \\ \hline
@@ -794,7 +798,22 @@ Při pevné reálné části $\zeta \omega_n = \frac{1}{2T_2} = 0{,}00609\,\math
     \label{tab:5b_vysledky}
 \end{table}
 
-Všechny tři standardní indexy bezpečnosti ve stabilitě ($g_m, p_m, s_m$) jsou splněny. Z přechodové odezvy je vidět, že systém dosahuje maximálního překmitu $20{,}00\,\%$ a poté se bez velkého kmitání ustálí. 
+Všechny tři standardní indexy bezpečnosti ve stabilitě ($g_m, p_m, s_m$) jsou splněny. Z jednotkové skokové odezvy (viz obrázek~\ref{fig:5b_odezva}) je patrné, že systém dosahuje požadovaného překmitu $20{,}00\,\%$ a poté se bez výrazného kmitání ustálí.
+
+\subsubsection{Porovnání s experimentálně nastaveným regulátorem z úkolu 4a}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Parametr} & \textbf{4a (experimentální)} & \textbf{5b (metoda GMK)} \\ \hline
+        $r_p$ [$\%/^\circ\mathrm{C}$] & $15$ & $1{,}8070$ \\ \hline
+        $r_i$ [$\%/(^\circ\mathrm{C}\cdot\mathrm{s})$] & $0{,}05$ & $0{,}02195$ \\ \hline
+        $T_i = r_p / r_i$ [$\mathrm{s}$] & $300$ & $82{,}34$ \\ \hline
+
+    \end{tabular}
+    \caption{Porovnání parametrů PI regulátoru z úkolu 4a a 5b}
+    \label{tab:5b_porovnani_4a}
+\end{table}
 
 
 \clearpage
