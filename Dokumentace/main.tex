@@ -34,7 +34,7 @@
 
 \vfill{}  % vyplnění 'prázdnem' - zajistí, že zbytek bude dole na stránce 
 \noindent  % zabrání odsazení nového odsatvce
-Západočeská Univerzita V Plzni \hfill Martin Rob \\  % vyplnění prázdnem - horizontální
+Západočeská Univerzita V Plzni \hfill Martin Robb \\  % vyplnění prázdnem - horizontální
 Katedra Kybernetiky \hfill Lukáš Egr\\
 Semestrální práce - LS1 \hfill \today % today vypíše datum - ve formátu definovaném volbou jazyka. 
 \thispagestyle{empty}  % zakáže číslování stránky
@@ -811,6 +811,42 @@ Všechny tři standardní indexy bezpečnosti ve stabilitě ($g_m, p_m, s_m$) js
 \subsection{Kritické zesílení a dopravní zpoždění}
 Kritické zesílení lze vypočítat více různými způsoby. Lze jej získat pomocí Hurwitzova kritéria, průsečík frekvenčního přenosu $F(j\omega)$ s imaginární osou, vyčíst z Bodeho diagramu nebo pomocí bezpečnosti v zesílení vztahem $K_{\text{krit}} = K_{\text{bezp}} \cdot K$. Pro účely této semestrální práce využijeme Hurwitzovo kritérium.
 
+\subsection{Porovnání PI regulátorů}
+Abychom mohli oba regulátory porovnat, otestovali jsme je za stejných podmínek v okolí pracovního bodu ($Q_{10} = 60\,\%$, $Q_{20} = 80\,\%$, $T_{10} = 84{,}26\,^\circ\mathrm{C}$). Experimentální regulátor z úkolu~4a ($r_p = 15$, $r_i = 0{,}05$) i navržený regulátor z úkolu~\ref{sbsc:5b} ($r_p = 1{,}8070$, $r_i = 0{,}02195$).
+
+Test jednotlivých regulátorů měl 3 části:
+\begin{itemize}
+    \item \textbf{1.~část ($0\text{–}900\,\mathrm{s}$):} zahřátí ze studena a ustálení na teplotě $w = 84{,}26\,^\circ\mathrm{C}$ při zapnutém druhém topení $Q_2 = 80\,\%$,
+    \item \textbf{2.~část ($900\text{–}1800\,\mathrm{s}$):} skokové zvýšení požadované teploty o $+5\,^\circ\mathrm{C}$ na $w = 89{,}26\,^\circ\mathrm{C}$ při stálém $Q_2 = 80\,\%$,
+    \item \textbf{3.~část ($1800\text{–}2700\,\mathrm{s}$):} porucha vyvolaná snížením výkonu druhého topení z $Q_2 = 80\,\%$ na $60\,\%$ při stálé požadované teplotě $w = 89{,}26\,^\circ\mathrm{C}$.
+\end{itemize}
+
+Stejný průběh jsme otestovali jak na reálném systému tak i na simulacích.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/5d_sim.pdf}
+    \caption{Simulační porovnání PI regulátorů}
+    \label{fig:5d_sim}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/5d_relne.pdf}
+    \caption{Porovnání PI regulátorů na reálném systému}
+    \label{fig:5d_relne}
+\end{figure}
+
+
+\subsubsection*{Shrnutí rozdílů}
+\begin{itemize}
+    \item \textbf{Zahřátí na pracovní teplotu (1.~část):} V simulaci dojede regulátor~4a k cílové teplotě rychleji a bez překmitu, zatímco 5b ji krátce překmitne. Reakce regulátoru~4a je ale mnohem ostřejší na rozdíl od regulátoru~5b, který plynule snižuje výkon topného tělesa při blížení se k požadované teplotě.
+    \item \textbf{Změna požadované teploty (2.~část):} Po zvýšení $w$ o $5\,^\circ\mathrm{C}$ změní regulátor~4a výkon okamžitě na $100\,\%$ a krátce poté jej změní na $\approx 25\,\%$. Ustálené teploty sice dosáhne rychleji, ale při obrosvkých skokových změnách výkonu a s mírným překmitem. Regulátor~5b naopak reaguje malou skokovou změnou a poté plynule dosahuje ustálené teploty.
+    \item \textbf{Reakce na poruchu a šum (3.~část):} Oba regulátory po zeslabení druhého topení dokázaly teplotu vrátit zpět na požadovanou hodnotu. Regulátor~4a zareagoval rychleji a teplota skoro neklesla, protože má vyšší obě zesílení ($r_p$ i $r_i$). Na druhou stranu ale výrazně zvětšuje drobný šum ze senzoru teploty, takže výkon $Q_1$ na reálném zařízení neustále kolísá. U regulátoru~5b teplota mírně klesla, ale výkon měnila plynule a bez prudkých výkyvů.
+\end{itemize}
+
+Z grafů můžeme vidět, že oba regulátory dokázali reagovat na požadované teploty, výkyvy i poruchy. Regulátor~4a je rychlejší a lépe tlumí vliv druhého topení, ale jeho nevýhodou jsou obrosvké skokové změny výkonu a velké kolísání způsobeného šumem z čidla. Regulátor~5b reaguje na změny pomaleji, ale zato s větší plynulostí.
+
 Hurwitzovo kritérium vychází z charakteristické rovnice $1+F_R \cdot F_{P2D} = 0$ a ze Stodolova kritéria. Úpravou vznikne charakteristický polynom stupně 3:
 \begin{equation*}
     1+F_R \cdot F_{P2D} = 0
@@ -883,43 +919,6 @@ Vypočítané hodnoty dosadíme do vztahu \ref{eq:max_tau}.
 \begin{equation*}
     \tau_{\text{d,max}} = \frac{\gamma_{\text{rad}}}{\omega_0} = \frac{0,84}{1,09\cdot 10^-2} \approx 77,1 \text{s}
 \end{equation*}
-
-\subsection{Porovnání PI regulátorů}
-Abychom mohli oba regulátory porovnat, otestovali jsme je za stejných podmínek v okolí pracovního bodu ($Q_{10} = 60\,\%$, $Q_{20} = 80\,\%$, $T_{10} = 84{,}26\,^\circ\mathrm{C}$). Experimentální regulátor z úkolu~4a ($r_p = 15$, $r_i = 0{,}05$) i navržený regulátor z úkolu~\ref{sbsc:5b} ($r_p = 1{,}8070$, $r_i = 0{,}02195$).
-
-Test jednotlivých regulátorů měl 3 části:
-\begin{itemize}
-    \item \textbf{1.~část ($0\text{–}900\,\mathrm{s}$):} zahřátí ze studena a ustálení na teplotě $w = 84{,}26\,^\circ\mathrm{C}$ při zapnutém druhém topení $Q_2 = 80\,\%$,
-    \item \textbf{2.~část ($900\text{–}1800\,\mathrm{s}$):} skokové zvýšení požadované teploty o $+5\,^\circ\mathrm{C}$ na $w = 89{,}26\,^\circ\mathrm{C}$ při stálém $Q_2 = 80\,\%$,
-    \item \textbf{3.~část ($1800\text{–}2700\,\mathrm{s}$):} porucha vyvolaná snížením výkonu druhého topení z $Q_2 = 80\,\%$ na $60\,\%$ při stálé požadované teplotě $w = 89{,}26\,^\circ\mathrm{C}$.
-\end{itemize}
-
-Stejný průběh jsme otestovali jak na reálném systému tak i na simulacích.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5d_sim.pdf}
-    \caption{Simulační porovnání PI regulátorů}
-    \label{fig:5d_sim}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5d_relne.pdf}
-    \caption{Porovnání PI regulátorů na reálném systému}
-    \label{fig:5d_relne}
-\end{figure}
-
-
-\subsubsection*{Shrnutí rozdílů}
-\begin{itemize}
-    \item \textbf{Zahřátí na pracovní teplotu (1.~část):} V simulaci dojede regulátor~4a k cílové teplotě rychleji a bez překmitu, zatímco 5b ji krátce překmitne. Reakce regulátoru~4a je ale mnohem ostřejší na rozdíl od regulátoru~5b, který plynule snižuje výkon topného tělesa při blížení se k požadované teplotě.
-    \item \textbf{Změna požadované teploty (2.~část):} Po zvýšení $w$ o $5\,^\circ\mathrm{C}$ změní regulátor~4a výkon okamžitě na $100\,\%$ a krátce poté jej změní na $\approx 25\,\%$. Ustálené teploty sice dosáhne rychleji, ale při obrosvkých skokových změnách výkonu a s mírným překmitem. Regulátor~5b naopak reaguje malou skokovou změnou a poté plynule dosahuje ustálené teploty.
-    \item \textbf{Reakce na poruchu a šum (3.~část):} Oba regulátory po zeslabení druhého topení dokázaly teplotu vrátit zpět na požadovanou hodnotu. Regulátor~4a zareagoval rychleji a teplota skoro neklesla, protože má vyšší obě zesílení ($r_p$ i $r_i$). Na druhou stranu ale výrazně zvětšuje drobný šum ze senzoru teploty, takže výkon $Q_1$ na reálném zařízení neustále kolísá. U regulátoru~5b teplota mírně klesla, ale výkon měnila plynule a bez prudkých výkyvů.
-\end{itemize}
-
-Z grafů můžeme vidět, že oba regulátory dokázali reagovat na požadované teploty, výkyvy i poruchy. Regulátor~4a je rychlejší a lépe tlumí vliv druhého topení, ale jeho nevýhodou jsou obrosvké skokové změny výkonu a velké kolísání způsobeného šumem z čidla. Regulátor~5b reaguje na změny pomaleji, ale zato s větší plynulostí.
-
 \clearpage
 \printbibliography
 \end{document}
