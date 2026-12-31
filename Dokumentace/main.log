@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.11.11)  31 DEC 2026 22:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.11.11)  31 DEC 2026 22:30
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -801,18 +801,18 @@ Overfull \hbox (4.51181pt too wide) in paragraph at lines 796--796
 []\T1/cmr/bx/n/12 Porovnání s ex-pe-ri-men-táln¥ na-sta-ve-ným re-gu-lá-to-rem z úkolu
  []
 
-[31] [32 <./graphs/5b_odezva_na_1.pdf>]
-<graphs/5d_sim.pdf, id=479, 674.52pt x 431.6125pt>
+[31] [32 <./graphs/5b_odezva_na_1.pdf>] [33] [34]
+<graphs/5d_sim.pdf, id=485, 674.52pt x 431.6125pt>
 File: graphs/5d_sim.pdf Graphic file (type pdf)
 <use graphs/5d_sim.pdf>
-Package pdftex.def Info: graphs/5d_sim.pdf  used on input line 851.
+Package pdftex.def Info: graphs/5d_sim.pdf  used on input line 901.
 (pdftex.def)             Requested size: 370.49881pt x 237.07806pt.
-<graphs/5d_relne.pdf, id=480, 674.52pt x 431.6125pt>
+<graphs/5d_relne.pdf, id=486, 674.52pt x 431.6125pt>
 File: graphs/5d_relne.pdf Graphic file (type pdf)
 <use graphs/5d_relne.pdf>
-Package pdftex.def Info: graphs/5d_relne.pdf  used on input line 858.
+Package pdftex.def Info: graphs/5d_relne.pdf  used on input line 908.
 (pdftex.def)             Requested size: 370.49881pt x 237.07806pt.
- [33 <./graphs/5d_sim.pdf>] [34 <./graphs/5d_relne.pdf>] [35] [36] [37] [38
+ [35 <./graphs/5d_sim.pdf>] [36 <./graphs/5d_relne.pdf>] [37
 
 ] (main.aux)
  ***********
@@ -832,9 +832,9 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  84i,12n,81p,1310b,2846s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2074.pk><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on main.pdf (39 pages, 3455330 bytes).
+Output written on main.pdf (38 pages, 3453430 bytes).
 PDF statistics:
- 994 PDF objects out of 1000 (max. 8388607)
+ 987 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  116 words of extra memory for PDF output out of 10000 (max. 10000000)
 
