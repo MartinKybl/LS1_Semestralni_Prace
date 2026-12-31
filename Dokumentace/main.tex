@@ -638,6 +638,8 @@ kde $r_p$ je zesílení proporcionální složky a $r_i$ je zesílení integrač
 
 Nastavení regulátoru není jednoznačné, je tedy možné najít optimálnější nastavení, které podmínky splňuje lépe. Požadovaná regulační teplota byla náhodně určena $t_{want} = 50 ^\circ$C
 
+Z průběhu výkonu $Q_1$ a $T_1$ reálného regulovaného systému (viz \ref{g:4_spojene}) si lze povšimnou odchylky řízeného výkonu $Q_1$, který na rozdíl od simulovaného průběhu drasticky klesá až úplně k nule. Prvotní zdůvodnění této chyby byla uvažována akumulace vnitřní hodnoty integrální složky při plném výkonu. Po následném nastavení clampingu byla ovšem hypotéza vyvrácena a chování přetrvávalo. Vysvětlením muže být zjednodušení modelu oproti skutečnému systému (dopravní zpoždění a neurčitost parametrů modelu).
+Regulátor jinak dobře reguluje teplotu na daných $50^\circ \text{C}$, přičemž se na řízeném výkonu výrazně projevuje měřicí šum. V okolí bodu $t = 1600 \text{s}$ byly nedopatřením otevřeny dveře. Regulátor správně vykompenzovat tento vnější zásah zvýšením výkonu.
 \begin{figure}[!h]
     \centering
     \includegraphics[width=0.75\textwidth]{pic/4_PI_regulacni_smycka.png}
@@ -647,7 +649,7 @@ Nastavení regulátoru není jednoznačné, je tedy možné najít optimálněj�
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=1.1\textwidth]{pic/4_model_s_PI_smyckou.png}
+    \includegraphics[width=0.9\textwidth]{pic/4_model_s_PI_smyckou.png}
     \caption{Upravený model s regulační smyčkou}
     \label{fig:4_model_s_reg_smyckou}
 \end{figure}
@@ -660,6 +662,7 @@ Nastavení regulátoru není jednoznačné, je tedy možné najít optimálněj�
     \label{g:4_spojene}
 \end{figure}
 
+\clearpage
 
 \section{Návrh řízení založený na modelu}
 \subsection{Zpřesnění matematicko-fyzikálního modelu}
@@ -710,17 +713,6 @@ Přesnost jsme určili pomocí kritérií $\mathrm{RMSE}$ (odmocnina ze středn�
 \end{table}
 
 Původní model vystihuje dynamiku s přesností $\mathrm{FIT} = 70{,}40\,\%$ a $\mathrm{RMSE} = 1{,}688\,^\circ\mathrm{C}$. Identifikovaný model však vystihuje až s přesností $\mathrm{FIT} = 83{,}08\,\%$ a snižuje na $0{,}964\,^\circ\mathrm{C}$.
-
-
-
-
-
-
-
-
-
-
-
 
 \subsection{Návrh PI regulátoru metodou GMK}
 \label{sbsc:5b}
@@ -815,7 +807,81 @@ Všechny tři standardní indexy bezpečnosti ve stabilitě ($g_m, p_m, s_m$) js
     \label{tab:5b_porovnani_4a}
 \end{table}
 
+\subsection{Kritické zesílení a dopravní zpoždění}
+Kritické zesílení lze vypočítat více různými způsoby. Lze jej získat pomocí Hurwitzova kritéria, průsečík frekvenšního přenosu $F(j\omega)$ s imaginární osou, vyčíst z Bodeho diagramu nebo pomocí bezpečnosti v zesílení vztahem $K_{\text{krit}} = K_{\text{bezp}} \cdot K$. Pro účely této semestrální práce využijeme Hurwitzovo kritérium.
 
+Hurwitzovo kritérium vychází z charakteristické rovnice $1+F_R \cdot F_{P2D} = 0$ a ze Stodolova kritéria. Úpravou vznikne charakteristický polynom stupně 3:
+\begin{equation*}
+    1+F_R \cdot F_{P2D} = 0
+\end{equation*}
+\begin{equation*}
+    1+(r_p + \frac{r_i}{s})\cdot \frac{0,6672}{(82,34s + 1)(82,12s + 1)}= 0
+\end{equation*}
+\begin{equation*}
+    8,4522\cdot 10^{10}s^3 + 2,0558\cdot 10^9s^2 + 2,757\cdot 10^7s + 183060,0 = 0
+\end{equation*}
+Žádný koeficient charakteristického polynomu nemění znaménko, lze tedy říci, že stodolova nutná podmínka stability systému platí. Nyní je nutné sestavit Hurwitzovu matici H. Protože charakteristický polynom je řádu 3, musí být příslušná Hurwitzova matice ve formátu 3x3.
+\begin{equation}
+    H = \begin{bmatrix}
+        a_{n-1} & a_{n-3} & \cdots & 0 \\
+        a_n     & a_{n-2} & \cdots & 0 \\
+        0       &         & \ddots & 0 \\
+        0       & \cdots  & a_2    & a_0
+    \end{bmatrix}
+\end{equation}
+
+\begin{equation}
+    H = \begin{bmatrix}
+        a_2 & a_0 & 0 \\
+        a_3 & a_1 & 0 \\
+        0   & a_2 & a_0
+    \end{bmatrix}
+    = \begin{bmatrix} 2{,}0558 \cdot 10^{9} & 183\,060\,k & 0 \\ 8{,}4522 \cdot 10^{10} & 1{,}25 \cdot 10^{7} + 1{,}507 \cdot 10^{7}\,k & 0 \\ 0 & 2{,}0558 \cdot 10^{9} & 183\,060\,k \end{bmatrix}
+\end{equation}
+Hurvitzovo kritérium stability říká, že pokud jsou všechny determinanty minorů matice H větší něž nula lineární systém je stabilní. Pro zjištění meze stability vyřešíme podmínky $H_i > 0$.
+
+\begin{equation*}
+    H_1 = 2{,}0558 \cdot 10^{9} > 0
+\end{equation*}
+
+\begin{equation*}
+    H_2 = 2{,}56975 \cdot 10^{16} + 1{,}55083 \cdot 10^{16}\,k >0
+\end{equation*}
+\begin{equation*}
+    k \approx -1,657 
+\end{equation*}
+\newpage
+\begin{equation*}
+    H_3 = a_0 \cdot H_2 = 183\,060\,k\,\bigl(2{,}56975 \cdot 10^{16} + 1{,}55083 \cdot 10^{16}\,k\bigr) > 0
+\end{equation*}
+\begin{equation*}
+    k > 0
+\end{equation*}
+\begin{equation*}
+    k > -1,657 \\
+\end{equation*}
+Průnikem všech tří podmínek získáváme interval stability $k \in (0, \infty)$. Uzavřený regulační obvod je tedy asymptoticky stabilní pro libovolné kladné zesílení $k > 0$ (dolní aperiodická mez leží v $k = 0$, horní mez kmitavé stability neexistuje, tj. $K_{\text{krit}} = \infty$).
+
+Nyní je potřeba spočítat jaká hodnota dopravního zpoždění způsobí, aby původně stabilní systém přešel na mez stability. Hodnotu získáme ze vztahu
+
+\begin{equation}
+    \label{eq:max_tau}
+    \tau_{\text{d,max}} = \frac{\gamma_{\text{rad}}}{\omega_0},
+\end{equation}
+kde $\gamma_{\text{rad}}$ je bezpečnost ve fázi v radiánech a $\omega_0$ frekvence průsečíku $F_o(j\omega_0)$ s jednotkovou kružnicí, kde $F_o$ je otevřená smyčka systému $F_o(s) = F_R(s)\cdot F_{P2D}(s)$. Pro nalezení bezpečnosti ve fázi je nutné vypočítat fázi bodu, který splňuje $\left|F_o(j\omega_0)\right| = 1$. Pro numerické výsledky využijeme nástroje jazyku MATLAB.
+\begin{equation*}
+    \gamma \approx 48,15^\circ
+\end{equation*}
+\begin{equation*}
+    \gamma_{\text{rad}} \approx 0,84 \text{ rad}
+\end{equation*}
+\begin{equation*}
+    \omega_0 = 1,09\cdot 10^{-2} \text{ rad}\cdot\text{s}^{-1}
+\end{equation*}
+Vypočítané hodnoty dosadíme do vztahu \ref{eq:max_tau}.
+\begin{equation*}
+    \tau_{\text{d,max}} = \frac{\gamma_{\text{rad}}}{\omega_0} = \frac{0,84}{1,09\cdot 10^-2} \approx 77,1 \text{s}
+\end{equation*}
 \clearpage
 \printbibliography
 \end{document}
