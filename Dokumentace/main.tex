@@ -661,6 +661,141 @@ Nastavení regulátoru není jednoznačné, je tedy možné najít optimálněj�
 \end{figure}
 
 
+\section{Návrh řízení založený na modelu}
+\subsection{Zpřesnění matematicko-fyzikálního modelu}
+Na základě porovnání průběhu původního matematicko-fyzikálního modelu s reálným systémem~\ref{fig:5a_simulace} jsme se pokusili zpřesnit původní matematicko-fyzikální model. Experiment proběhl v otevřené smyčce v okolí zvoleného pracovního bodu $Q_{10} = 60\,\%$, $Q_{20} = 80\,\%$.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/5a_simulace.pdf}
+    \caption{Porovnání průběhu reálného systému a původního matematicko-fyzikálního modelu}
+    \label{fig:5a_simulace}
+\end{figure}
+
+Z obrázku~\ref{fig:5a_simulace} je vidět, že na začátku ohřevu reálná teplota krátce zaostává za simulací a následně se ustálí vyšší teplotě než simulace. A do konce simulace  už neklesne pod hodnotu simulace. Tento rozdíl způsobuje nepřesnost fyzikálních parametrů (jako například součinitel přestupu tepla do okolí $U$, emisivita $\varepsilon$, účinnost obou topných prvků $\alpha, \alpha_2$), ale také tepelná vazba od trvale druhého topení a reálné podmínky prostředí.
+
+\subsubsection{Identifikace modelu 2. řádu se zpožděním}
+Pro snazší popsání chování systému kolem pracovního bodu, byl z naměřených dat vybrán úsek $t \in [840, 2100]\,\mathrm{s}$, který začíná před prvním skokem. Data byly upraveny tak že od nich byly odečteny ustálené hodnoty před skokem, takže se pracovalo pouze se změnami výkonu a teploty ($\Delta Q_1, \Delta T_1$). Pomocí funkce \texttt{procest} v MATLABu byl z těchto dat následně určen model 2.~řádu s dopravním zpožděním (\texttt{P2D}):
+\begin{equation}
+\begin{aligned}
+    F_{\mathrm{P2D}}(s) &= \frac{K}{(T_1 s + 1)(T_2 s + 1)}\,e^{-T_d s} = \\
+    &= \frac{0{,}6672}{(82{,}34s + 1)(82{,}12s + 1)}\,e^{-0{,}00s}
+\end{aligned}
+\label{eq:5a_p2d}
+\end{equation}
+
+Získané parametry modelu jsou statické zesílení $K = 0{,}6672\,^\circ\mathrm{C/\%}$, časové konstanty $T_1 = 82{,}34\,\mathrm{s}$ a $T_2 = 82{,}12\,\mathrm{s}$ a dopravní zpoždění $T_d = 0{,}00\,\mathrm{s}$. Soustava má dva téměř stejné záporné reálné póly $p_1 = -0{,}01215\,\mathrm{s}^{-1}$ a $p_2 = -0{,}01218\,\mathrm{s}^{-1}$, je tedy asymptoticky stabilní. Nulové dopravní zpoždění $T_d$ ukazuje, že pomalejší počáteční náběh teploty na snímači je dostatečně vystižen dvojicí sériově zapojených setrvačností. Pro skok $\Delta Q_1 = -20\,\%$ dává model ustálenou změnu teploty $\Delta T_{1,\infty} = K \cdot \Delta Q_1 = -13{,}34\,^\circ\mathrm{C}$.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/5a_porovnani.pdf}
+    \caption{Porovnání odezvy modelu P2D (\texttt{sys\_2}) s naměřenými přírůstkovými daty}
+    \label{fig:5a_porovnani}
+\end{figure}
+
+Při porovnání, identifikovaný model dobře kopíruje křiku tvořenou reálným systémem. Největší lokální odchylky od modelovu tvoří krátkodobý pokles naměřené teploty při druhém skosku a mírný překmit při postupném ustalovánm teplory. Tyto odchylky mohli být způsobeny šumem snímače, proudění okolního vzduchu.
+
+Přesnost jsme určili pomocí kritérií $\mathrm{RMSE}$ (odmocnina ze střední kvadratické chyby ve~$^\circ\mathrm{C}$) a $\mathrm{FIT}$ (procentuální shoda vůči směrodatné odchylce naměřeného signálu) viz tabulka~\ref{tab:5a_presnost}.
+
+\begin{table}[!h]
+    \centering
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Model} & \textbf{FIT [\%]} & \textbf{RMSE [$^\circ$C]} \\ \hline
+        Původní mat.fyz. model (pouze $\Delta T_1$) & $70{,}40$ & $1{,}688$ \\ \hline
+         P2D model (\texttt{sim}, nulové PP) & $83{,}08$ & $0{,}964$ \\ \hline
+    \end{tabular}
+    \caption{Porovnání přesnosti modelů.}
+    \label{tab:5a_presnost}
+\end{table}
+
+Původní model vystihuje dynamiku s přesností $\mathrm{FIT} = 70{,}40\,\%$ a $\mathrm{RMSE} = 1{,}688\,^\circ\mathrm{C}$. Identifikovaný model však vystihuje až s přesností $\mathrm{FIT} = 83{,}08\,\%$ a snižuje na $0{,}964\,^\circ\mathrm{C}$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Návrh PI regulátoru metodou GMK}
+
+Pro návrh regulátoru jsme vyšli z modelu $F_{\mathrm{P2D}}(s)$ z úkolu 5a. PI regulátor má tvar
+\begin{equation}
+    R(s) = K_p \left(1 + \frac{1}{T_i s}\right) = K_p \frac{s + \frac{1}{T_i}}{s}.
+\end{equation}
+Po zapojení do otevřené smyčky se soustavou vznikne přenos
+\begin{equation}
+    L(s) = R(s)F_{\mathrm{P2D}}(s)
+    = \frac{K_p K}{T_1 T_2} \cdot \frac{s + \frac{1}{T_i}}{s(s + a_1)(s + a_2)},
+\end{equation}
+kde $K = 0{,}6672\,^\circ\mathrm{C/\%}$, $a_1 = 1/T_1 = 0{,}01214\,\mathrm{s}^{-1}$ ($T_1 = 82{,}34\,\mathrm{s}$) a $a_2 = 1/T_2 = 0{,}01218\,\mathrm{s}^{-1}$ ($T_2 = 82{,}12\,\mathrm{s}$). Otevřená smyčka má tedy tři reálné póly soustavy a jeden pól v počátku a jednu reálnou nulu v bodě $s = -1/T_i$.
+
+Protože má $L(s)$ tři póly a jednu nulu, směřují dvě větve GMK do nekonečna po svislých asymptotách s těžištěm v bodě
+\begin{equation}
+    \sigma_a = \frac{\frac{1}{T_i} - (a_1 + a_2)}{2}.
+\end{equation}
+Z podmínky $\sigma_a = 0$ vychází kritická časová konstanta integrace
+\begin{equation}
+    T_{i,\mathrm{krit}} = \frac{T_1 T_2}{T_1 + T_2} \approx 41{,}12\,\mathrm{s}.
+\end{equation}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=\textwidth]{graphs/5b_gmk.pdf}
+    \caption{Vliv umístění nuly PI regulátoru ($-1/T_i$) na tvar GMK}
+    \label{fig:5b_gmk}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Nula vlevo ($T_i = 30\,\mathrm{s} < T_{i,\mathrm{krit}}$):} Těžiště asymptot leží v pravé polorovině ($\sigma_a \approx +0{,}0045\,\mathrm{s}^{-1}$). Větve se proto při vyšším zesílení míří doprava a překračují imaginární osu do nestabilní oblasti. 
+    \item \textbf{Nula uprostřed ($T_i = T_1 = 82{,}34\,\mathrm{s}$):} Nula regulátoru leží přímo na pólu $-a_1$. Zbylé dvě větve vycházejí z pólů $0$ a $-a_2$ a po sloučení míří podél asymptot. GMK nikdy nevstoupí do pravé poloroviny, takže smyčka je stabilní.
+    \item \textbf{Nula vpravo ($T_i = 150\,\mathrm{s} > T_1$):} Podobný případ jako u nuly uprostřed. Jeden pól jde do nuly a ostaní po setkání míří k asymptotám.
+\end{itemize}
+
+Njvhodnější volbou je v tomto případě Nula uprostřed ($T_i = T_1 = 82{,}34\,\mathrm{s}$), kdy se nula vykrátí s jedním pólem a smyčka se chová jako systém 2.~řádu. Díky tomu zůstává stabilní pro jakékoli kladné zesílení. Posunutí nuly více doprava by sice mohlo odezvu zpočátku mírně zrychlit, ale blízko počátku by zůstal další pomalý pól, který by prodlužoval závěrečné ustálení teploty.
+
+\subsubsection{Výpočet parametrů a vyhodnocení uzavřené smyčky}
+
+Pro kompenzovaný systém 2.~řádu je poloha pólů určena požadovaným maximálním překmitem $M_p = 20\,\%$, kterému odpovídá poměrné tlumení
+\begin{equation}
+    \zeta = \frac{-\ln(M_p/100)}{\sqrt{\pi^2 + \ln^2(M_p/100)}} \approx 0{,}456.
+\end{equation}
+Při pevné reálné části $\zeta \omega_n = \frac{1}{2T_2} = 0{,}00609\,\mathrm{s}^{-1}$ vychází vlastní úhlová frekvence $\omega_n = \frac{1}{2\zeta T_2} = 0{,}01335\,\mathrm{rad/s}$, zvolené póly uzavřené smyčky leží v bodech $s_{1,2} = -0{,}00609 \pm 0{,}01188\mathrm{i}\,\mathrm{s}^{-1}$ a odpovídající zesílení regulátoru je
+\begin{equation}
+    K_p = \frac{\omega_n^2 T_1 T_2}{K} = 1{,}8070\,\%/^\circ\mathrm{C}, \qquad
+\end{equation}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/5b_odezva_na_1.pdf}
+    \caption{Jednotková skoková odezva uzavřené regulační smyčky s navrženým PI regulátorem.}
+    \label{fig:5b_odezva}
+\end{figure}
+
+\begin{table}[!h]
+    \centering
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Index} & \textbf{Dosažená hodnota} \\ \hline
+        Zesílení $g_m$ & $\infty$ \\ \hline
+        Fáze $p_m$ & $48{,}15^\circ$ \\ \hline
+        Stabilita $s_m$ & $0{,}650$ \\ \hline
+        Maximální překmit $M_p$ & $20{,}00\,\%$ \\ \hline
+        Doba náběhu $t_r$ & $116{,}0\,\mathrm{s}$ \\ \hline
+        Doba regulace $t_s$ & $624{,}0\,\mathrm{s}$ \\ \hline
+    \end{tabular}
+    \caption{Indexy stability a parametry přechodové odezvy pro navržený PI regulátor.}
+    \label{tab:5b_vysledky}
+\end{table}
+
+Všechny tři standardní indexy bezpečnosti ve stabilitě ($g_m, p_m, s_m$) jsou splněny. Z přechodové odezvy je vidět, že systém dosahuje maximálního překmitu $20{,}00\,\%$ a poté se bez velkého kmitání ustálí. 
+
 
 \clearpage
 \printbibliography
