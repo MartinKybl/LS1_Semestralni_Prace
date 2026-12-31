@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.11.11)  31 DEC 2026 17:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.11.11)  31 DEC 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -735,15 +735,15 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 <pic/4_PI_regulacni_smycka.png, id=359, 493.845pt x 388.45125pt>
 File: pic/4_PI_regulacni_smycka.png Graphic file (type png)
 <use pic/4_PI_regulacni_smycka.png>
-Package pdftex.def Info: pic/4_PI_regulacni_smycka.png  used on input line 643.
+Package pdftex.def Info: pic/4_PI_regulacni_smycka.png  used on input line 645.
 (pdftex.def)             Requested size: 292.5pt x 230.07333pt.
 <pic/4_model_s_PI_smyckou.png, id=360, 667.74469pt x 593.96906pt>
 File: pic/4_model_s_PI_smyckou.png Graphic file (type png)
 <use pic/4_model_s_PI_smyckou.png>
-Package pdftex.def Info: pic/4_model_s_PI_smyckou.png  used on input line 650.
+Package pdftex.def Info: pic/4_model_s_PI_smyckou.png  used on input line 652.
 (pdftex.def)             Requested size: 429.00238pt x 381.61621pt.
 
-Overfull \hbox (39.00238pt too wide) in paragraph at lines 650--651
+Overfull \hbox (39.00238pt too wide) in paragraph at lines 652--653
  [][] 
  []
 
@@ -753,7 +753,7 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 <graphs/4_a_PI_realny.pdf, id=361, 674.52pt x 428.60126pt>
 File: graphs/4_a_PI_realny.pdf Graphic file (type pdf)
 <use graphs/4_a_PI_realny.pdf>
-Package pdftex.def Info: graphs/4_a_PI_realny.pdf  used on input line 658.
+Package pdftex.def Info: graphs/4_a_PI_realny.pdf  used on input line 660.
 (pdftex.def)             Requested size: 350.99762pt x 223.03088pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
@@ -762,7 +762,7 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 <graphs/5a_simulace.pdf, id=366, 665.48625pt x 428.60126pt>
 File: graphs/5a_simulace.pdf Graphic file (type pdf)
 <use graphs/5a_simulace.pdf>
-Package pdftex.def Info: graphs/5a_simulace.pdf  used on input line 670.
+Package pdftex.def Info: graphs/5a_simulace.pdf  used on input line 672.
 (pdftex.def)             Requested size: 370.49881pt x 238.62206pt.
 
 
@@ -772,7 +772,7 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 <graphs/5a_porovnani.pdf, id=388, 667.49374pt x 435.6275pt>
 File: graphs/5a_porovnani.pdf Graphic file (type pdf)
 <use graphs/5a_porovnani.pdf>
-Package pdftex.def Info: graphs/5a_porovnani.pdf  used on input line 691.
+Package pdftex.def Info: graphs/5a_porovnani.pdf  used on input line 693.
 (pdftex.def)             Requested size: 370.49881pt x 241.8027pt.
 
 
@@ -785,13 +785,13 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 <graphs/5b_gmk.pdf, id=423, 763.85374pt x 295.1025pt>
 File: graphs/5b_gmk.pdf Graphic file (type pdf)
 <use graphs/5b_gmk.pdf>
-Package pdftex.def Info: graphs/5b_gmk.pdf  used on input line 753.
+Package pdftex.def Info: graphs/5b_gmk.pdf  used on input line 755.
 (pdftex.def)             Requested size: 390.0pt x 150.67139pt.
  [28 <./graphs/5b_gmk.pdf>]
 <graphs/5b_odezva_na_1.pdf, id=439, 679.53876pt x 440.64626pt>
 File: graphs/5b_odezva_na_1.pdf Graphic file (type pdf)
 <use graphs/5b_odezva_na_1.pdf>
-Package pdftex.def Info: graphs/5b_odezva_na_1.pdf  used on input line 780.
+Package pdftex.def Info: graphs/5b_odezva_na_1.pdf  used on input line 782.
 (pdftex.def)             Requested size: 370.49881pt x 240.24493pt.
 
 
@@ -801,14 +801,25 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Overfull \hbox (4.51181pt too wide) in paragraph at lines 803--803
+Overfull \hbox (4.51181pt too wide) in paragraph at lines 805--805
 []\T1/cmr/bx/n/12 Porovnání s ex-pe-ri-men-táln¥ na-sta-ve-ným re-gu-lá-to-rem z úkolu
  []
 
 [29]
 Overfull \vbox (28.19275pt too high) has occurred while \output is active []
 
- [30 <./graphs/5b_odezva_na_1.pdf>] [31
+ [30 <./graphs/5b_odezva_na_1.pdf>]
+<graphs/5d_sim.pdf, id=473, 674.52pt x 431.6125pt>
+File: graphs/5d_sim.pdf Graphic file (type pdf)
+<use graphs/5d_sim.pdf>
+Package pdftex.def Info: graphs/5d_sim.pdf  used on input line 857.
+(pdftex.def)             Requested size: 370.49881pt x 237.07806pt.
+<graphs/5d_relne.pdf, id=474, 674.52pt x 431.6125pt>
+File: graphs/5d_relne.pdf Graphic file (type pdf)
+<use graphs/5d_relne.pdf>
+Package pdftex.def Info: graphs/5d_relne.pdf  used on input line 864.
+(pdftex.def)             Requested size: 370.49881pt x 237.07806pt.
+ [31 <./graphs/5d_sim.pdf>] [32 <./graphs/5d_relne.pdf>] [33] [34
 
 ] (main.aux)
  ***********
@@ -820,17 +831,17 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 16496 strings out of 467690
- 298181 string characters out of 5414965
- 1148972 words of memory out of 10000000
- 45393 multiletter control sequences out of 15000+600000
- 642612 words of font info for 75 fonts, out of 8000000 for 9000
+ 16516 strings out of 467690
+ 298645 string characters out of 5414965
+ 1149022 words of memory out of 10000000
+ 45411 multiletter control sequences out of 15000+600000
+ 644169 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,12n,81p,1310b,2846s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2074.pk><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on main.pdf (32 pages, 3193893 bytes).
+Output written on main.pdf (35 pages, 3441062 bytes).
 PDF statistics:
- 926 PDF objects out of 1000 (max. 8388607)
+ 961 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 106 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 116 words of extra memory for PDF output out of 10000 (max. 10000000)
 
