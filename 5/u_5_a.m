@@ -14,20 +14,19 @@ epsilon = 0.5; %emisivita
 alfa = 0.01; %skalovani inzenyrskych jednotek z procent na Watty dodavaneho vykonu
 alfa2 = 0.0075; %druhe topeni ma mensi vykon 0.75W !
 
-%% nastaveni pracovniho bodu a skoku (shodne s bloky Step v Simulinku)
-Q10 = 60;          % pracovní bod 1. topení [%]
-Q20 = 80;          % pracovní bod 2. topení [%]
-dQ1 = -20;         % velikost skoku výkonu Q1 v okolí prac. bodu [%] (dolů: 60 -> 40 -> 60 %)
+%% nastaveni pracovniho bodu a skoku
+Q10 = 60; % pracovní bod 1.
+Q20 = 80; % pracovní bod 2.
+dQ1 = -20;% velikost skoku výkonu Q1
 
 Q1_skok = min(max(Q10 + dQ1, 0), 100);
 dQ1 = Q1_skok - Q10;
 
-N = 2100;          % celková doba měření [s] (= StopTime v Simulinku)
-t_skok = 900;      % čas skoku z Q10 na Q10 + dQ1 [s] (blok Step)
-t_navrat = 1500;   % čas návratu zpět na Q10 [s] (blok Step3)
+N = 2100;
+t_skok = 900; % čas skoku
+t_navrat = 1500; % čas návratu
 
-%% Spuštění simulace pro pozdější porovnání
-% Využívá bloky Step / Step1 / Step2 / Step3 přímo v mat_model_2_telesa.slx
+%% Spuštění simulace
 out = sim('mat_model_2_telesa_1.slx', 'StopTime', num2str(N));
 
 %% graficke zpracovani (kontrola simulace pred spustenim HW)
@@ -109,7 +108,7 @@ try
         grid on;
         drawnow;
 
-        pause(max(0, i - toc(t_start))); % zajištění kroku cca 1 sekunda
+        pause(max(0, i - toc(t_start)));
     end
 catch ME
     h1(0);
@@ -126,7 +125,7 @@ h2(0);
 save('mereni_5a.mat', 'cas', 't1s', 't2s', 'h1s', 'h2s', 'Q10', 'Q20', ...
     'dQ1', 'Q1_skok', 't_skok', 't_navrat', 'N', 'out');
 
-%% Finální porovnání (Zadání 5a - celý průběh)
+%% Finální porovnání
 fig = figure(2);
 theme(fig, 'light'); % přepne motiv
 set(fig, 'Color', 'w'); % čistě bílé pozadí
@@ -140,12 +139,11 @@ xlim([0 N]);
 legend;
 grid on;
 
-%% Identifikace přesnějšího modelu – 2. řád + dopravní zpoždění (SIT)
-% Načte jen naměřená data (BEZ starého 'out', aby se nepřepsala nová simulace!)
+%% Identifikace přesnějšího modelu – 2. řád + dopravní zpoždění
 load('mereni_5a.mat', 'cas', 't1s', 't2s', 'h1s', 'h2s', ...
     'Q10', 'Q20', 'dQ1', 'Q1_skok', 't_skok', 't_navrat', 'N');
 
-% Definice konstant pro Simulink
+% Definice konstant
 T_poc = 23 + 273.15;
 m = 0.004;
 c_p = 500;
@@ -158,17 +156,10 @@ epsilon = 0.5;
 alfa = 0.01;
 alfa2 = 0.0075;
 
-% Spuštění simulace přímo z nového souboru až PO načtení dat
+% Spuštění simulace
 model_name = 'mat_model_2_telesa_1';
 fprintf('Použitý model: %s\n', which([model_name, '.slx']));
 out = sim(model_name, 'StopTime', num2str(N));
-
-% Okamžitá kontrola vstupu a rozsahu teplot
-q1_min = min(out.Q_in_out_1.Data);
-q1_max = max(out.Q_in_out_1.Data);
-fprintf('Q1_sim min/max: %.1f / %.1f %%\n', q1_min, q1_max);
-fprintf('T1_sim min/max: %.1f / %.1f °C\n', min(out.T_out_1.Data), max(out.T_out_1.Data));
-fprintf('T1_mer min/max: %.1f / %.1f °C\n', min(t1s), max(t1s));
 
 if abs(q1_min - Q1_skok) < 0.5 && abs(q1_max - Q10) < 0.5
     save('mereni_5a.mat', 'out', '-append');
@@ -178,14 +169,14 @@ else
         q1_min, q1_max, Q1_skok, Q10, model_name);
 end
 
-% Výběr okna kolem pracovního bodu (ponecháme 60 s ustáleného stavu před skokem)
+% Výběr okna kolem pracovního bodu
 t_ident_start = max(t_skok - 60, cas(1));
 mask_pb = (cas >= t_ident_start) & (cas < t_skok);
 
 T10_mer = mean(t1s(mask_pb));
 Q10_mer = mean(h1s(mask_pb));
 
-% Převzorkování na přesně rovnoměrnou periodu Ts = 1 s
+% Převzorkování
 Ts = 1;
 cas_u = (ceil(max(t_ident_start, cas(1))):Ts:floor(cas(end)))';
 t1_u = interp1(cas, t1s, cas_u, 'linear');
@@ -206,14 +197,14 @@ data_id.InputName = 'Delta Q1';  data_id.InputUnit = '%';
 data_id.OutputName = 'Delta T1'; data_id.OutputUnit = '°C';
 data_u = iddata([], du_u, Ts);
 
-% Identifikace pomocí System Identification Toolbox (P2D)
+% Identifikace pomocí System Identification Toolbox
 opt = procestOptions('Focus', 'simulation');
 sys_2 = procest(data_id, 'P2D', opt);
 
 num_2 = sys_2.Kp;
 den_2 = conv([sys_2.Tp1, 1], [sys_2.Tp2, 1]);
 
-fprintf('\n--- Model 2. řádu + zpoždění (P2D) ---\n');
+fprintf('Model 2. řádu + zpoždění');
 fprintf('K = %.4f °C/%%, T1 = %.2f s, T2 = %.2f s, Td = %.2f s\n', ...
     sys_2.Kp, sys_2.Tp1, sys_2.Tp2, sys_2.Td);
 fprintf('F_P2D(s) = %.4f / ((%.2f*s + 1)*(%.2f*s + 1)) * exp(-%.2f*s)\n', ...

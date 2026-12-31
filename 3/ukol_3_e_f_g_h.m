@@ -20,6 +20,7 @@ F2_tf = F_tf(2);
 % Výpis nul, pólů a statického zesílení
 zpk(F1_tf), dcgain(F1_tf)
 zpk(F2_tf), dcgain(F2_tf)
+
 %% 3.f
 clc;
 num = [0.0050, 0.0050*0.0091];%citatel
@@ -73,24 +74,23 @@ rid_j = rank(ctrb(A_j,B_j))
 poz_j = rank(obsv(A_j,C_j))
 
 %% Srovnání vstupně-výstupního chování (přenos vs. Frobenius vs. Jordan)
-% 1. Vytvoření LTI objektů ze tvých matic a přenosu F1(s)
-sys_f  = ss(A_f, B_f, C_f, D_f);                       % Frobeniova forma
-sys_j  = ss(A_j, B_j, C_j, D_j);                       % Jordanova forma
-sys_tf = tf([0.005, 4.55e-5], [1, 0.0182, 6.837e-5]);  % Přenos F1(s)
+sys_f  = ss(A_f, B_f, C_f, D_f); % Frobeniova forma
+sys_j  = ss(A_j, B_j, C_j, D_j);% Jordanova forma
+sys_tf = tf([0.005, 4.55e-5], [1, 0.0182, 6.837e-5]);% Přenos F1(s)
 
-% 2. Časový vektor a simulace odezvy na jednotkový skok (nulové poč. podmínky)
-t = 0:1:1000;                                          % 0 až 1000 s po 1 s
+%Časový vektor a simulace odezvy na jednotkový skok
+t = 0:1:1000;
 y_tf = step(sys_tf, t);
 y_f  = step(sys_f, t);
 y_j  = step(sys_j, t);
 
-% 3. Výpočet a výpis maximálních odchylek do Command Window
+%Výpočet a výpis maximálních odchylek
 err_f = y_f - y_tf;
 err_j = y_j - y_tf;
 fprintf('Max |y_f - y_tf| = %.2e\n', max(abs(err_f)));
 fprintf('Max |y_j - y_tf| = %.2e\n', max(abs(err_j)));
 
-% 4. Graf porovnání odezev + rozdílový graf
+%Graf porovnání odezev + rozdílový graf
 figure;
 subplot(2,1,1);
 plot(t, y_tf, 'b-',  'LineWidth', 2.5); hold on;
