@@ -16,7 +16,7 @@ alfa2 = 0.0075; %druhe topeni ma mensi vykon 0.75W !
 %% nastaveni pozadovane teploty
 T_want_C = 50;              % požadovaná teplota [°C] (pro TCLab a grafy)
 T_want = 50 + 273.15 % pozadovana teplota, Musi byt v kelvinech !!!!
-%% Spuštění simulace pro pozdější porovnání
+%% Spuštění simulace
 P = 15;
 I = 0.05;
 out = sim('mat_model_2_telesa.slx');
@@ -67,9 +67,9 @@ try
         e = T_want_C - t1;
 
         u = P*e + I*int_e;
-        ht1 = min(max(u, 0), 100); % saturace 0-100 %
+        ht1 = min(max(u, 0), 100); % saturace
 
-        % Anti-windup (integruje jen mimo saturaci)
+        % Anti-windup
         if (u == ht1) || (u > 100 && e < 0) || (u < 0 && e > 0)
             int_e = int_e + e*dt;
         end
@@ -96,7 +96,7 @@ try
         grid on;
         drawnow;
 
-        pause(max(0, i - toc(t_start))); % zajištění kroku cca 1 sekunda
+        pause(max(0, i - toc(t_start)));
     end
 catch ME
     h1(0);
