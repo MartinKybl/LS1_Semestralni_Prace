@@ -48,12 +48,12 @@ Systém se skládá ze dvou topných těles, a dvou senzorů teploty. Konkrétn�
 Z pohledu řízení má systém dva vstupy (výkony jednotlivých topení) a dva výstupy (naměřené teploty). Neboli naše měřené veličiny jsou aktuální teploty a akční veličiny jsou výkony jednotlivých topných těles.
 
 \subsection{Fyzikální parametry systému}
-Fyzikální parametry systému, které budou ovlívňovat dynamiku systému jsou následující
+Fyzikální parametry systému, které budou ovlivňovat dynamiku systému jsou následující
 
 \begin{itemize}
     \item \textbf{Tepelná kapacita:} Hmotnost topného tělesa a jeho měrná tepelná kapacita ($m \cdot c_p$) nám určuje, jak rychle/pomalu se tělesa zahřívají/chladnou.
     
-    \item \textbf{Odvod tepla do okolí:} Povrch tělesa ($A$), odkud teplo odchází do okolí, součinitel přestupu tepla prouděním ($U$) a emisivita ($\epsilon$), která ovliňujew ztráty tepelným zářením.
+    \item \textbf{Odvod tepla do okolí:} Povrch tělesa ($A$), odkud teplo odchází do okolí, součinitel přestupu tepla prouděním ($U$) a emisivita ($\epsilon$), která ovlivňuje ztráty tepelným zářením.
      
     \item \textbf{Vzájemné ovlivňování:} Interakční plocha obou těles ($A_{int}$), která určuje jak rychle se teplo přenáší mezi tělesy.
     
@@ -138,7 +138,7 @@ Hodnoty konstant a veličin byly získány z webu TCLab \cite{apmonitor_tclab}
         $U$ & Součinitel prostupu tepla (konvekce) & $10$ & $\mathrm{W \cdot m^{-2} \cdot K^{-1}}$ \\
         $\varepsilon$ & Emisivita povrchu tělesa & $0{,}5$ & $-$ \\
         $\sigma$ & Stefan-Boltzmannova konstanta & $5{,}670374 \cdot 10^{-8}$ & $\mathrm{W \cdot m^{-2} \cdot K^{-4}}$ \\
-        $T_{\mathrm{ok}}$ & Počáteční a okolní teplota ($21\,^\circ\mathrm{C}$) & $294{,}15$ & $\mathrm{K}$ \\
+        $T_{\mathrm{ok}}$ & Počáteční a okolní teplota ($20\,^\circ\mathrm{C}$) & $293{,}15$ & $\mathrm{K}$ \\
         \hline
     \end{tabular}
 \end{table}
@@ -267,7 +267,7 @@ Pokud se podíváme na průběh experimentu (viz Graf \ref{g:2_h_porovnani}), m�
 
 Pokud porovnáme průběh simulace a reálného systému můžeme vidět několik rozdílů. Například je patrné, že reálný systém reaguje rychleji na skokovou změnu výkonu než simulace, čímž dosáhne i vyšší teploty (65 °C) než simulovaný systém (60 °C). Naopak ustálená hodnota teploty u vypnutého tělesa se velmi dobře shoduje s reálným systémem (38 °C).
 Druhá část experimentu se průběhem podobá té první, tedy reálný systém reaguje rychleji a dosáhne vyšší teploty než simulace a ustálená hodnota teploty u vypnutého tělesa se opět velmi dobře shoduje.
-Výsledné teploty liší o 10 stupňů.
+Výsledné teploty se ale o pár stupňů liší.
 
 \textbf{Závěr:} 
 Simulační model dokázal i přes nepřesnosti v maximálních teplotách věrně zachytit vzájemnou interakci mezi tělesy.
@@ -628,8 +628,6 @@ Lineární systém se vyznačuje tím že na harmonický vstupní signál má v�
 \end{figure}
 \newpage
 Porovnáním ustálených průběhů odezev na harmonické buzení (viz obrázek \ref{fig:3_h_u_vs_y}) s hodnotami v tabulce 3 a v Bodeho (obrázek \ref{fig:3_h_bode}) i Nyquistově diagramu (obrázek \ref{fig:3_h_nyq}) lze potvrdit jejich vzájemnou shodu. S růstem úhlové frekvence dochází k poklesu amplitudy (až na zanedbatelnou hodnotu) a k růstu fázového zpoždění výstupu za vstupem (limitně se blížící k $-90^\circ$). Dále je patrný mírný pokles amplitud po prvním extrému průběhu. Tento jev je zapříčiněn přirozenou složkou odezvy, která se s postupem času stává zanedbatelnou.
-
-
 \section{Experimentální nastavení regulátoru}
 \subsection{Experimentální nastavení PI regulátoru}
 PI regulátor je složený ze dvou složek proporcionální, reagující proporčně k odchylce od chtěné teploty, a integrační reagující na dlouhodobou kumulaci chyby. Předpis přenosové funkce PI regulátoru lze obecně zapsat ve tvaru
@@ -811,42 +809,6 @@ Všechny tři standardní indexy bezpečnosti ve stabilitě ($g_m, p_m, s_m$) js
 \subsection{Kritické zesílení a dopravní zpoždění}
 Kritické zesílení lze vypočítat více různými způsoby. Lze jej získat pomocí Hurwitzova kritéria, průsečík frekvenčního přenosu $F(j\omega)$ s imaginární osou, vyčíst z Bodeho diagramu nebo pomocí bezpečnosti v zesílení vztahem $K_{\text{krit}} = K_{\text{bezp}} \cdot K$. Pro účely této semestrální práce využijeme Hurwitzovo kritérium.
 
-\subsection{Porovnání PI regulátorů}
-Abychom mohli oba regulátory porovnat, otestovali jsme je za stejných podmínek v okolí pracovního bodu ($Q_{10} = 60\,\%$, $Q_{20} = 80\,\%$, $T_{10} = 84{,}26\,^\circ\mathrm{C}$). Experimentální regulátor z úkolu~4a ($r_p = 15$, $r_i = 0{,}05$) i navržený regulátor z úkolu~\ref{sbsc:5b} ($r_p = 1{,}8070$, $r_i = 0{,}02195$).
-
-Test jednotlivých regulátorů měl 3 části:
-\begin{itemize}
-    \item \textbf{1.~část ($0\text{–}900\,\mathrm{s}$):} zahřátí ze studena a ustálení na teplotě $w = 84{,}26\,^\circ\mathrm{C}$ při zapnutém druhém topení $Q_2 = 80\,\%$,
-    \item \textbf{2.~část ($900\text{–}1800\,\mathrm{s}$):} skokové zvýšení požadované teploty o $+5\,^\circ\mathrm{C}$ na $w = 89{,}26\,^\circ\mathrm{C}$ při stálém $Q_2 = 80\,\%$,
-    \item \textbf{3.~část ($1800\text{–}2700\,\mathrm{s}$):} porucha vyvolaná snížením výkonu druhého topení z $Q_2 = 80\,\%$ na $60\,\%$ při stálé požadované teplotě $w = 89{,}26\,^\circ\mathrm{C}$.
-\end{itemize}
-
-Stejný průběh jsme otestovali jak na reálném systému tak i na simulacích.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5d_sim.pdf}
-    \caption{Simulační porovnání PI regulátorů}
-    \label{fig:5d_sim}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5d_relne.pdf}
-    \caption{Porovnání PI regulátorů na reálném systému}
-    \label{fig:5d_relne}
-\end{figure}
-
-
-\subsubsection*{Shrnutí rozdílů}
-\begin{itemize}
-    \item \textbf{Zahřátí na pracovní teplotu (1.~část):} V simulaci dojede regulátor~4a k cílové teplotě rychleji a bez překmitu, zatímco 5b ji krátce překmitne. Reakce regulátoru~4a je ale mnohem ostřejší na rozdíl od regulátoru~5b, který plynule snižuje výkon topného tělesa při blížení se k požadované teplotě.
-    \item \textbf{Změna požadované teploty (2.~část):} Po zvýšení $w$ o $5\,^\circ\mathrm{C}$ změní regulátor~4a výkon okamžitě na $100\,\%$ a krátce poté jej změní na $\approx 25\,\%$. Ustálené teploty sice dosáhne rychleji, ale při obrosvkých skokových změnách výkonu a s mírným překmitem. Regulátor~5b naopak reaguje malou skokovou změnou a poté plynule dosahuje ustálené teploty.
-    \item \textbf{Reakce na poruchu a šum (3.~část):} Oba regulátory po zeslabení druhého topení dokázaly teplotu vrátit zpět na požadovanou hodnotu. Regulátor~4a zareagoval rychleji a teplota skoro neklesla, protože má vyšší obě zesílení ($r_p$ i $r_i$). Na druhou stranu ale výrazně zvětšuje drobný šum ze senzoru teploty, takže výkon $Q_1$ na reálném zařízení neustále kolísá. U regulátoru~5b teplota mírně klesla, ale výkon měnila plynule a bez prudkých výkyvů.
-\end{itemize}
-
-Z grafů můžeme vidět, že oba regulátory dokázali reagovat na požadované teploty, výkyvy i poruchy. Regulátor~4a je rychlejší a lépe tlumí vliv druhého topení, ale jeho nevýhodou jsou obrosvké skokové změny výkonu a velké kolísání způsobeného šumem z čidla. Regulátor~5b reaguje na změny pomaleji, ale zato s větší plynulostí.
-
 Hurwitzovo kritérium vychází z charakteristické rovnice $1+F_R \cdot F_{P2D} = 0$ a ze Stodolova kritéria. Úpravou vznikne charakteristický polynom stupně 3:
 \begin{equation*}
     1+F_R \cdot F_{P2D} = 0
@@ -875,7 +837,7 @@ Hurwitzovo kritérium vychází z charakteristické rovnice $1+F_R \cdot F_{P2D}
     \end{bmatrix}
     = \begin{bmatrix} 2{,}0558 \cdot 10^{9} & 183\,060\,k & 0 \\ 8{,}4522 \cdot 10^{10} & 1{,}25 \cdot 10^{7} + 1{,}507 \cdot 10^{7}\,k & 0 \\ 0 & 2{,}0558 \cdot 10^{9} & 183\,060\,k \end{bmatrix}
 \end{equation}
-Hurvitzovo kritérium stability říká, že pokud jsou všechny determinanty minorů matice H větší než nula lineární systém je stabilní. Pro zjištění meze stability vyřešíme podmínky $H_i > 0$.
+Hurwitzovo kritérium stability říká, že pokud jsou všechny determinanty minorů matice H větší než nula lineární systém je stabilní. Pro zjištění meze stability vyřešíme podmínky $H_i > 0$.
 
 \begin{equation*}
     H_1 = 2{,}0558 \cdot 10^{9} > 0
@@ -915,10 +877,46 @@ kde $\gamma_{\text{rad}}$ je bezpečnost ve fázi v radiánech a $\omega_0$ frek
 \begin{equation*}
     \omega_0 = 1,09\cdot 10^{-2} \text{ rad}\cdot\text{s}^{-1}
 \end{equation*}
-Vypočítané hodnoty dosadíme do vztahu \ref{eq:max_tau}.
+Po dosazení vypočítaných hodnot do vztahu \ref{eq:max_tau}.
 \begin{equation*}
     \tau_{\text{d,max}} = \frac{\gamma_{\text{rad}}}{\omega_0} = \frac{0,84}{1,09\cdot 10^-2} \approx 77,1 \text{s}
 \end{equation*}
+
+\subsection{Porovnání PI regulátorů}
+Abychom mohli oba regulátory porovnat, otestovali jsme je za stejných podmínek v okolí pracovního bodu ($Q_{10} = 60\,\%$, $Q_{20} = 80\,\%$, $T_{10} = 84{,}26\,^\circ\mathrm{C}$). Experimentální regulátor z úkolu~4a ($r_p = 15$, $r_i = 0{,}05$) i navržený regulátor z úkolu~\ref{sbsc:5b} ($r_p = 1{,}8070$, $r_i = 0{,}02195$).
+
+Test jednotlivých regulátorů měl 3 části:
+\begin{itemize}
+    \item \textbf{1.~část ($0\text{–}900\,\mathrm{s}$):} zahřátí ze studena a ustálení na teplotě $w = 84{,}26\,^\circ\mathrm{C}$ při zapnutém druhém topení $Q_2 = 80\,\%$,
+    \item \textbf{2.~část ($900\text{–}1800\,\mathrm{s}$):} skokové zvýšení požadované teploty o $+5\,^\circ\mathrm{C}$ na $w = 89{,}26\,^\circ\mathrm{C}$ při stálém $Q_2 = 80\,\%$,
+    \item \textbf{3.~část ($1800\text{–}2700\,\mathrm{s}$):} porucha vyvolaná snížením výkonu druhého topení z $Q_2 = 80\,\%$ na $60\,\%$ při stálé požadované teplotě $w = 89{,}26\,^\circ\mathrm{C}$.
+\end{itemize}
+
+Stejný průběh jsme otestovali jak na reálném systému tak i na simulacích.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/5d_sim.pdf}
+    \caption{Simulační porovnání PI regulátorů}
+    \label{fig:5d_sim}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{graphs/5d_relne.pdf}
+    \caption{Porovnání PI regulátorů na reálném systému}
+    \label{fig:5d_relne}
+\end{figure}
+
+
+\subsubsection*{Shrnutí rozdílů}
+\begin{itemize}
+    \item \textbf{Zahřátí na pracovní teplotu (1.~část):} V simulaci dojede regulátor~4a k cílové teplotě rychleji a bez překmitu, zatímco 5b ji krátce překmitne. Reakce regulátoru~4a je ale mnohem ostřejší na rozdíl od regulátoru~5b, který plynule snižuje výkon topného tělesa při blížení se k požadované teplotě.
+    \item \textbf{Změna požadované teploty (2.~část):} Po zvýšení $w$ o $5\,^\circ\mathrm{C}$ změní regulátor~4a výkon okamžitě na $100\,\%$ a krátce poté jej změní na $\approx 25\,\%$. Ustálené teploty sice dosáhne rychleji, ale při obrosvkých skokových změnách výkonu a s mírným překmitem. Regulátor~5b naopak reaguje malou skokovou změnou a poté plynule dosahuje ustálené teploty.
+    \item \textbf{Reakce na poruchu a šum (3.~část):} Oba regulátory po zeslabení druhého topení dokázaly teplotu vrátit zpět na požadovanou hodnotu. Regulátor~4a zareagoval rychleji a teplota skoro neklesla, protože má vyšší obě zesílení ($r_p$ i $r_i$). Na druhou stranu ale výrazně zvětšuje drobný šum ze senzoru teploty, takže výkon $Q_1$ na reálném zařízení neustále kolísá. U regulátoru~5b teplota mírně klesla, ale výkon měnila plynule a bez prudkých výkyvů.
+\end{itemize}
+
+Z grafů můžeme vidět, že oba regulátory dokázali reagovat na požadované teploty, výkyvy i poruchy. Regulátor~4a je rychlejší a lépe tlumí vliv druhého topení, ale jeho nevýhodou jsou obrosvké skokové změny výkonu a velké kolísání způsobeného šumem z čidla. Regulátor~5b reaguje na změny pomaleji, ale zato s větší plynulostí.
 \clearpage
 \printbibliography
 \end{document}

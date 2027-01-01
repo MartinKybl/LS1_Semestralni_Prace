@@ -17,3 +17,4 @@ F_o = F_R * F_P2D;
 [Gm, Pm, Wcg, Wcp] = margin(F_o);
 Pm %fazova bezpecnost ve stupnich
 Wcp %prusecikova frekvence s jednotkovou kruznici :)
+%% simulace :)
