@@ -114,7 +114,7 @@ out = (1/(m*c_p)) * (alfa*Q_in - U*A*(T-T_ok) -
 Na výstup modelu pohybové rovnice (předchozí matlab funkce), tedy derivaci teploty, je nutné použít integrátor s poč. podmínkou $T_{(0)}=T_{\text{okolí}}=293.15 \text{K}$. Integrací získáme teplotu $\text{T}$, kterou přivedeme na příslušný vstup.
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{pic/mat_model_jednoTeleso.png}
+    \includegraphics[width=1\textwidth]{pic/mat_model_jednoTeleso.png}
     \caption{Blokový popis pohybové rovnice v softwaru Simulink}
     \label{fig:simlModPR}
 \end{figure}
@@ -145,7 +145,7 @@ Hodnoty konstant a veličin byly získány z webu TCLab \cite{apmonitor_tclab}
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.9\textwidth]{graphs/2d_odezva.pdf}
+    \includegraphics[width=1\textwidth]{graphs/2d_odezva.pdf}
     \caption{Průběh odezvy na skokovou změnu vstupu tělesa}
     \label{g:odezvaNa50Vykon}
 \end{figure}
@@ -200,7 +200,7 @@ Experiment z bodu 2.d jsme zopakovali pro reálný systém. Vstupní výkon i d�
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.9\textwidth]{graphs/2_f_model_vs_simul.pdf}
+    \includegraphics[width=1\textwidth]{graphs/2_f_model_vs_simul.pdf}
     \caption{Porovnání reálného a simulovaného systému}
     \label{g:porovnani_model_vs_simul}
 \end{figure}
@@ -258,7 +258,7 @@ Pro ověření rovnic jsme zopakovali experiment 2.f pro systém s dvěma těles
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.9\textwidth]{graphs/2_h_model_vs_simul.pdf}
+    \includegraphics[width=1\textwidth]{graphs/2_h_model_vs_simul.pdf}
     \caption{Srovnání simulace a reálného systému pro dvě tělesa}
     \label{g:2_h_porovnani}
 \end{figure}
@@ -365,7 +365,7 @@ Statická charakteristika nelineárního modelu byla určena numerickým řešen
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/3_c_porovnani.pdf}
+    \includegraphics[width=1\textwidth]{graphs/3_c_porovnani.pdf}
     \caption{Porovnání statických charakteristik nelineárního a linearizovaného modelu pro ustálené teploty $T_1$ a $T_2$ při $Q_{20} = 80\,\%$.}
     \label{fig:stat_char_3c}
 \end{figure}
@@ -397,7 +397,7 @@ Pro ověření statického chování reálné soustavy TCLab jsme provedli měř
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/3_d_zavislost.pdf}
+    \includegraphics[width=1\textwidth]{graphs/3_d_zavislost.pdf}
     \caption{Naměřená statická charakteristika reálného systému}
     \label{fig:stat_char_3d}
 \end{figure}
@@ -483,7 +483,7 @@ Přechodová funkce je odezva systému na jednotkový skok v nulových počáte�
 \end{equation*}
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/3_e.pdf}
+    \includegraphics[width=1\textwidth]{graphs/3_e.pdf}
     \caption{Porovnání průběhu vypočtených funkcí s numerickou simulací v MATLABu}
     \label{fig:3_e}
 \end{figure}
@@ -568,7 +568,7 @@ Systém je řiditelný, pozorovatelný a stabilní. Oba popisy jsou vstupně-vý
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{graphs/3_g_por_pren_odezvy.pdf}
+    \includegraphics[width=1\textwidth]{graphs/3_g_por_pren_odezvy.pdf}
     \caption{Srovnání obou popisů s modelem ve formě vnějšího popisu (přenosu)}
     \label{fig:3_g}
 \end{figure}
@@ -593,14 +593,14 @@ Sestavíme závislost fázového posunu na frekvenci $\omega$. Protože všechny
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{graphs/3_h_bodeho_diag.pdf}
+    \includegraphics[width=1\textwidth]{graphs/3_h_bodeho_diag.pdf}
     \caption{LAFCH horní část, LFFCH dolní část}
     \label{fig:3_h_bode}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{graphs/3_h_nyq_diag.pdf}
+    \includegraphics[width=1\textwidth]{graphs/3_h_nyq_diag.pdf}
     \caption{Nyquistův diagram}
     \label{fig:3_h_nyq}
 \end{figure}
@@ -649,7 +649,7 @@ Regulátor jinak dobře reguluje teplotu na daných $50^\circ \text{C}$, přiče
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.9\textwidth]{pic/4_model_s_PI_smyckou.png}
+    \includegraphics[width=1\textwidth]{pic/4_model_s_PI_smyckou.png}
     \caption{Upravený model s regulační smyčkou}
     \label{fig:4_model_s_reg_smyckou}
 \end{figure}
@@ -657,7 +657,7 @@ Regulátor jinak dobře reguluje teplotu na daných $50^\circ \text{C}$, přiče
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.9\textwidth]{graphs/4_a_PI_realny.pdf}
+    \includegraphics[width=1\textwidth]{graphs/4_a_PI_realny.pdf}
     \caption{Porovnání průběhu teploty $T_1$ a řízeného Výkonu $Q_1$ simulace a reálného modelu s implementovaným PI regulátorem}
     \label{g:4_spojene}
 \end{figure}
@@ -670,7 +670,7 @@ Na základě porovnání průběhu původního matematicko-fyzikálního modelu 
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5a_simulace.pdf}
+    \includegraphics[width=1\textwidth]{graphs/5a_simulace.pdf}
     \caption{Porovnání průběhu reálného systému a původního matematicko-fyzikálního modelu}
     \label{fig:5a_simulace}
 \end{figure}
@@ -690,7 +690,7 @@ Získané parametry modelu jsou statické zesílení $K = 0{,}6672\,^\circ\mathr
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5a_porovnani.pdf}
+    \includegraphics[width=1\textwidth]{graphs/5a_porovnani.pdf}
     \caption{Porovnání odezvy modelu P2D s naměřenými přírůstkovými daty}
     \label{fig:5a_porovnani}
 \end{figure}
@@ -741,7 +741,7 @@ Z podmínky $\sigma_a = 0$ vychází kritická integrační časová konstanta
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=\textwidth]{graphs/5b_gmk.pdf}
+    \includegraphics[width=1\textwidth]{graphs/5b_gmk.pdf}
     \caption{Vliv umístění nuly PI regulátoru ($-1/T_i$) na tvar GMK}
     \label{fig:5b_gmk}
 \end{figure}
@@ -768,7 +768,7 @@ Při pevné reálné části $\zeta \omega_n = \frac{1}{2\tau_2} = 0{,}00609\,\m
 
 \begin{figure}[!h]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5b_odezva_na_1.pdf}
+    \includegraphics[width=1\textwidth]{graphs/5b_odezva_na_1.pdf}
     \caption{Jednotková skoková odezva uzavřené regulační smyčky s navrženým PI regulátorem.}
     \label{fig:5b_odezva}
 \end{figure}
@@ -896,14 +896,14 @@ Stejný průběh jsme otestovali jak na reálném systému tak i na simulacích.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5d_sim.pdf}
+    \includegraphics[width=1\textwidth]{graphs/5d_sim.pdf}
     \caption{Simulační porovnání PI regulátorů}
     \label{fig:5d_sim}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{graphs/5d_relne.pdf}
+    \includegraphics[width=1\textwidth]{graphs/5d_relne.pdf}
     \caption{Porovnání PI regulátorů na reálném systému}
     \label{fig:5d_relne}
 \end{figure}

@@ -1,15 +1,15 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.27)  31 DEC 2026 22:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.11.11)  2 JAN 2027 11:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/marob/Documents/ZÄŒU/3. semetr/LS1/LS1_Semestralni_Prace/Dokumentace/main.tex"
-(c:/Users/marob/Documents/ZÄŒU/3. semetr/LS1/LS1_Semestralni_Prace/Dokumentace/main.tex
+**d:/ZCU_semestralni_prace/LS1_Semestralni_Prace/Dokumentace/main.tex
+(d:/ZCU_semestralni_prace/LS1_Semestralni_Prace/Dokumentace/main.tex
 LaTeX2e <2025-11-01>
-L3 programming layer <2026-01-19>
-(C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+L3 programming layer <2026-03-20>
+(C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
 Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
-(C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
+(C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
 File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count275
@@ -22,13 +22,13 @@ File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \c@table=\count282
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
-\bibindent=\dimen148
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+\bibindent=\dimen150
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks17
 \inpenc@posthook=\toks18
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
-Package: babel 2026/03/08 v26.4 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2026/03/24 v26.5 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
 \babel@savecnt=\count283
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2078.
 LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2080.
@@ -37,9 +37,9 @@ LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line
 LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2084.
 LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2086.
 LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2111.
-\U@D=\dimen149
+\U@D=\dimen151
 \l@unhyphenated=\language79
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count284
 Package babel Info: Configuration files are deprecated, as
@@ -49,51 +49,51 @@ Package babel Info: Configuration files are deprecated, as
 *************************************
 * Local config file bblopts.cfg used
 *
-(C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+(C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
 File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of babel
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/cs\babel-czech.tex)
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/cs\babel-czech.tex)
 Package babel Info: Importing font and identification data for czech
 (babel)             from babel-cs.ini. Reported on input line 4330.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/babel-czech\czech.ldf
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/babel-czech\czech.ldf
 Language: czech 2008/07/06 v3.1a Czech support from the babel system
 Package babel Info: Making " an active character on input line 172.
 \cs@wordlen=\count285
 Package babel Info: Making - an active character on input line 226.
-)) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+)) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks19
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen150
-\Gin@req@width=\dimen151
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/tools\indentfirst.sty
+\Gin@req@height=\dimen152
+\Gin@req@width=\dimen153
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/tools\indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip51
 
 For additional information on amsmath, use the `?' option.
-(C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks20
-\ex@=\dimen152
-)) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+\ex@=\dimen154
+)) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen153
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+\pmbraise@=\dimen155
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count286
@@ -113,7 +113,7 @@ LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen154
+\big@size=\dimen156
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
 \macc@depth=\count291
@@ -131,66 +131,66 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \column@=\count296
 \maxfields@=\count297
 \andhelp@=\toks22
-\eqnshift@=\dimen155
-\alignsep@=\dimen156
-\tagshift@=\dimen157
-\tagwidth@=\dimen158
-\totwidth@=\dimen159
-\lineht@=\dimen160
+\eqnshift@=\dimen157
+\alignsep@=\dimen158
+\tagshift@=\dimen159
+\tagwidth@=\dimen160
+\totwidth@=\dimen161
+\lineht@=\dimen162
 \@envbody=\toks23
 \multlinegap=\skip52
 \multlinetaggap=\skip53
 \mathdisplay@stack=\toks24
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count298
 \float@exts=\toks25
 \float@box=\box55
 \@float@everytoks=\toks26
 \@floatcapt=\box56
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen161
-\captionmargin=\dimen162
-\caption@leftmargin=\dimen163
-\caption@rightmargin=\dimen164
-\caption@width=\dimen165
-\caption@indent=\dimen166
-\caption@parindent=\dimen167
-\caption@hangindent=\dimen168
+\caption@tempdima=\dimen163
+\captionmargin=\dimen164
+\caption@leftmargin=\dimen165
+\caption@rightmargin=\dimen166
+\caption@width=\dimen167
+\caption@indent=\dimen168
+\caption@parindent=\dimen169
+\caption@hangindent=\dimen170
 Package caption Info: Standard document class detected.
 )
 \c@caption@flags=\count299
 \c@continuedfloat=\count300
 Package caption Info: float package is loaded.
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
 \lst@mode=\count301
 \lst@gtempboxa=\box57
 \lst@token=\toks27
 \lst@length=\count302
-\lst@currlwidth=\dimen169
+\lst@currlwidth=\dimen171
 \lst@column=\count303
 \lst@pos=\count304
-\lst@lostspace=\dimen170
-\lst@width=\dimen171
+\lst@lostspace=\dimen172
+\lst@width=\dimen173
 \lst@newlines=\count305
 \lst@lineno=\count306
-\lst@maxwidth=\dimen172
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
+\lst@maxwidth=\dimen174
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
 File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
 \c@lstnumber=\count307
 \lst@skipnumbers=\count308
 \lst@framebox=\box58
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
 File: listings.cfg 2025/11/14 1.11b listings configuration
 ))
 Package: listings 2025/11/14 1.11b (Carsten Heinz)
@@ -201,11 +201,11 @@ Package: listings 2025/11/14 1.11b (Carsten Heinz)
     but found:
         2025/11/14 1.11b (Carsten Heinz)
     so I'm assuming it got fixed.
-(C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.sty
-Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.sty
+Package: csquotes 2026-05-19 v5.2p context-sensitive quotations (JAW)
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count309
 )
@@ -216,37 +216,37 @@ Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \csq@maxlvl=\count314
 \csq@tshold=\count315
 \csq@ltx@everypar=\toks28
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.def
-File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.def
+File: csquotes.def 2026-05-19 v5.2p csquotes generic definitions (JAW)
 )
 Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
 Package csquotes Info: ... configuration file loaded successfully.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.cfg
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.cfg
 File: csquotes.cfg 
-)) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.sty
+)) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.sty
 Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-)) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.sty
+)) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
 \lrq@indent=\count316
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.def
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
-)) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+)) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
 \c@tabx@nest=\count317
@@ -308,12 +308,12 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 \c@mincompwidth=\count362
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-dm.def
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-dm.def
 File: blx-dm.def 2025/07/10 v3.21 biblatex datamodel (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'iso-numeric.dbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-numeric.dbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-numeric.dbx
 File: iso-numeric.dbx 2022/03/20 v0.4.1 ISO 690 biblatex data model extension
 )
 Package biblatex Info: Trying to load biblatex custom data model...
@@ -404,12 +404,12 @@ Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 \localshorteditorwidth=\skip75
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-compat.def
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-compat.def
 File: blx-compat.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.def
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.def
 File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 \c@textcitecount=\count433
 \c@textcitetotal=\count434
@@ -427,16 +427,25 @@ File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load bibliography style 'iso-numeric'...
 Package biblatex Info: ... file 'iso-numeric.bbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-numeric.bbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-numeric.bbx
 File: iso-numeric.bbx 2022/03/20 v0.4.1 ISO 690 biblatex bibliography style
 Package biblatex Info: Trying to load bibliography style 'iso'...
 Package biblatex Info: ... file 'iso.bbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso.bbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso.bbx
 File: iso.bbx 2022/03/20 v0.4.1 ISO 690 biblatex bibliography style
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/regexpatch\regexpatch.sty (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2026-03-20 L3 programming layer (loader) 
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count442
+))
+Package: regexpatch 2021/03/21 v0.2f Extending etoolbox patching commands
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xparse.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+))
 Package biblatex-iso690 Info: Space colon enabled: false.
 Package biblatex-iso690 Info: Total pages enabled: false.
 Package biblatex-iso690 Info: Short numeration enabled: false.
-Package biblatex-iso690 Info: Thesis info in the notes section enabled: true.
 Package biblatex-iso690 Info: URL field enabled: true.
 Package biblatex-iso690 Info: ISBN field enabled: true.
 Package biblatex-iso690 Info: DOI field enabled: true.
@@ -444,18 +453,22 @@ Package biblatex-iso690 Info: eprint field enabled: true.
 Package biblatex-iso690 Info: Article publication info enabled: false.
 Package biblatex-iso690 Info: Use current language for the bibliography: false.
 Package biblatex-iso690 Info: Use no end dot for the bibliography entries: false.
+Package biblatex-iso690 Info: Printing acronyms such as ISBN as textsc enabled: false.
+Package biblatex-iso690 Info: Printing family names as textsc enabled: false.
+Package biblatex-iso690 Info: Printing names as 'given family' except for the first author: false.
 Package biblatex Info: Delimiter 'multinamedelim' in context '' already defined, overwriting.
 Package biblatex Info: Delimiter 'finalnamedelim' in context '' already defined, overwriting.
+Package biblatex Info: Delimiter 'bibdatetimesep' in context '' already defined, overwriting.
 Package biblatex Info: Delimiter 'editortypedelim' in context '' already defined, overwriting.
 Package biblatex Info: Delimiter 'authortypedelim' in context '' already defined, overwriting.
 ))
 Package biblatex Info: Trying to load citation style 'iso-numeric'...
 Package biblatex Info: ... file 'iso-numeric.cbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-numeric.cbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-numeric.cbx
 File: iso-numeric.cbx 2022/03/20 v0.4.1 ISO 690 biblatex citation style
 Package biblatex Info: Trying to load citation style 'numeric'...
 Package biblatex Info: ... file 'numeric.cbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/cbx\numeric.cbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/cbx\numeric.cbx
 File: numeric.cbx 2025/07/10 v3.21 biblatex citation style (PK/MW)
 Package biblatex Info: Redefining '\cite'.
 Package biblatex Info: Redefining '\parencite'.
@@ -471,7 +484,7 @@ Package biblatex Info: Redefining '\smartcites'.
 )
 Package biblatex Info: Trying to load citation style 'iso-fullcite'...
 Package biblatex Info: ... file 'iso-fullcite.cbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-fullcite.cbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\iso-fullcite.cbx
 File: iso-fullcite.cbx 2022/03/20 v0.4.1 ISO 690 biblatex fullcite modifications
 Package biblatex Info: Redefining '\fullcite'.
 Package biblatex Info: Redefining '\footfullcite'.
@@ -480,24 +493,16 @@ Package biblatex Info: Redefining '\parencite'.
 )
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.cfg
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.cfg
 File: biblatex.cfg 
 )
 Package biblatex Info: Input encoding 'utf8' detected.
 Package biblatex Info: Document encoding is UTF8 ....
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
-Package: expl3 2026-01-19 L3 programming layer (loader) 
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
-File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count442
-))
 Package biblatex Info: ... and expl3
-(biblatex)             2026-01-19 L3 programming layer (loader) 
+(biblatex)             2026-03-20 L3 programming layer (loader) 
 (biblatex)             is new enough (at least 2020/04/06),
 (biblatex)             setting 'casechanger=expl3'.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-case-expl3.sty (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xparse.sty
-Package: xparse 2025-10-09 L3 Experimental document command parser
-)
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-case-expl3.sty
 Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
 ))
 Package csquotes Info: Checking for multilingual support...
@@ -524,23 +529,23 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 18.
 LaTeX Font Info:    ... okay on input line 18.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 18.
 LaTeX Font Info:    ... okay on input line 18.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count443
-\scratchdimen=\dimen173
+\scratchdimen=\dimen175
 \scratchbox=\box59
 \nofMPsegments=\count444
 \nofMParguments=\count445
 \everyMPshowfont=\toks29
 \MPscratchCnt=\count446
-\MPscratchDim=\dimen174
+\MPscratchDim=\dimen176
 \MPnumerator=\count447
 \makeMPintoPDFobject=\count448
 \everyMPtoPDFconversion=\toks30
-) (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+) (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package caption Info: Begin \AtBeginDocument code.
@@ -549,16 +554,16 @@ Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count449
 Package biblatex Info: Trying to load language 'czech' -> 'czech-iso'...
 Package biblatex Info: ... file 'czech-iso.lbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\czech-iso.lbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex-iso690\czech-iso.lbx
 File: czech-iso.lbx 2022/03/20 v0.4.1 ISO 690 extended biblatex localization
 Package biblatex Info: Trying to load language 'czech'...
 Package biblatex Info: ... file 'czech.lbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\czech.lbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\czech.lbx
 File: czech.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 )
 Package biblatex Info: Trying to load language 'czech'...
 Package biblatex Info: ... file 'czech.lbx' found.
- (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\czech.lbx
+ (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\czech.lbx
 File: czech.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 ))
 Package biblatex Info: Input encoding 'utf8' detected.
@@ -583,7 +588,7 @@ Package pdftex.def Info: pic/KKY_logo_cz_large.png  used on input line 24.
 (pdftex.def)             Requested size: 155.99762pt x 57.19933pt.
  [1
 
-{C:/Users/marob/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./pic/FAV_cmyk.png> <./pic/KKY_logo_cz_large.png>]
+{C:/Users/lukas/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./pic/FAV_cmyk.png> <./pic/KKY_logo_cz_large.png>]
 Overfull \hbox (6.97372pt too wide) in paragraph at lines 44--44
 []\T1/cmr/bx/n/17.28 Seznámení s mo-de-lem tep-lot-ního sys-tému TC-
  []
@@ -593,7 +598,7 @@ Overfull \hbox (9.81973pt too wide) in paragraph at lines 54--55
 \T1/cmr/m/n/12 pa-cita ($\OML/cmm/m/it/12 m \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 c[]$\T1/cmr/m/n/12 ) nám ur-£uje, jak rychle/pomalu se t¥-lesa za-h°í-vají/chladnou. 
  []
 
-[1] [2] (C:\Users\marob\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+[1] [2] (C:\Users\lukas\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 Overfull \hbox (39.94873pt too wide) in paragraph at lines 110--111
@@ -604,34 +609,41 @@ Overfull \hbox (39.94873pt too wide) in paragraph at lines 110--111
 File: pic/mat_model_jednoTeleso.png Graphic file (type png)
 <use pic/mat_model_jednoTeleso.png>
 Package pdftex.def Info: pic/mat_model_jednoTeleso.png  used on input line 117.
-(pdftex.def)             Requested size: 272.99881pt x 165.67451pt.
-[3 <./pic/mat_model_jednoTeleso.png>]
+(pdftex.def)             Requested size: 390.0pt x 236.68646pt.
+[3]
 Overfull \hbox (48.72247pt too wide) in paragraph at lines 130--144
  [][] 
  []
 
-<graphs/2d_odezva.pdf, id=35, 702.625pt x 431.6125pt>
+<graphs/2d_odezva.pdf, id=34, 735.74875pt x 445.665pt>
 File: graphs/2d_odezva.pdf Graphic file (type pdf)
 <use graphs/2d_odezva.pdf>
 Package pdftex.def Info: graphs/2d_odezva.pdf  used on input line 148.
-(pdftex.def)             Requested size: 350.99762pt x 215.6213pt.
-[4 <./graphs/2d_odezva.pdf>]
-<graphs/2_f_model_vs_simul.pdf, id=51, 489.83pt x 290.08376pt>
+(pdftex.def)             Requested size: 390.0pt x 236.24213pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[4 <./pic/mat_model_jednoTeleso.png>] [5 <./graphs/2d_odezva.pdf>]
+<graphs/2_f_model_vs_simul.pdf, id=54, 489.83pt x 290.08376pt>
 File: graphs/2_f_model_vs_simul.pdf Graphic file (type pdf)
 <use graphs/2_f_model_vs_simul.pdf>
 Package pdftex.def Info: graphs/2_f_model_vs_simul.pdf  used on input line 203.
-(pdftex.def)             Requested size: 350.99762pt x 207.86864pt.
- [5] [6 <./graphs/2_f_model_vs_simul.pdf>]
+(pdftex.def)             Requested size: 390.0pt x 230.96959pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[6]
 Overfull \hbox (4.19879pt too wide) detected at line 237
 []\OML/cmm/m/it/12 mc[][] \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 []Q[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 UA\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 "^^[A\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 UA[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 "^^[A[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 )
  []
 
-
+[7 <./graphs/2_f_model_vs_simul.pdf>]
 Overfull \hbox (3.80966pt too wide) detected at line 243
 []\OML/cmm/m/it/12 mc[][] \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 []Q[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 UA\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 "^^[A\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 ) + \OML/cmm/m/it/12 UA[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 ) + \OML/cmm/m/it/12 "^^[A[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 T[] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 T[]\OT1/cmr/m/n/12 )
  []
 
-<pic/2_g_mat_mod_2_t.pdf, id=70, 794.97pt x 614.295pt>
+<pic/2_g_mat_mod_2_t.pdf, id=73, 794.97pt x 614.295pt>
 File: pic/2_g_mat_mod_2_t.pdf Graphic file (type pdf)
 <use pic/2_g_mat_mod_2_t.pdf>
 Package pdftex.def Info: pic/2_g_mat_mod_2_t.pdf  used on input line 251.
@@ -639,17 +651,15 @@ Package pdftex.def Info: pic/2_g_mat_mod_2_t.pdf  used on input line 251.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[7]
-<graphs/2_h_model_vs_simul.pdf, id=74, 668.4975pt x 431.6125pt>
+<graphs/2_h_model_vs_simul.pdf, id=74, 686.565pt x 445.665pt>
 File: graphs/2_h_model_vs_simul.pdf Graphic file (type pdf)
 <use graphs/2_h_model_vs_simul.pdf>
 Package pdftex.def Info: graphs/2_h_model_vs_simul.pdf  used on input line 261.
-(pdftex.def)             Requested size: 350.99762pt x 226.6263pt.
-
+(pdftex.def)             Requested size: 390.0pt x 253.15445pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[8 <./pic/2_g_mat_mod_2_t.pdf>] [9 <./graphs/2_h_model_vs_simul.pdf>]
+[8] [9 <./pic/2_g_mat_mod_2_t.pdf>] [10 <./graphs/2_h_model_vs_simul.pdf>]
 Overfull \hbox (8.1811pt too wide) detected at line 315
 []\OT1/cmr/bx/n/12 A \OT1/cmr/m/n/12 = [][] = []
  []
@@ -659,79 +669,79 @@ Overfull \hbox (1.3751pt too wide) in paragraph at lines 328--329
 []\T1/cmr/m/n/12 Ná² pra-covní bod pro vy-tvo-°ení nu-me-ric-kého mo-delu je de-fi-no-vaný vstupy: 
  []
 
-[10]
+
 Overfull \hbox (33.53065pt too wide) detected at line 346
 []\OT1/cmr/bx/n/12 A \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/12 ;  \OT1/cmr/bx/n/12 B \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/12 ;  \OT1/cmr/bx/n/12 C \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/12 ;  \OT1/cmr/bx/n/12 D \OT1/cmr/m/n/12 = []
  []
 
 [11]
-<graphs/3_c_porovnani.pdf, id=162, 549.05125pt x 365.365pt>
+<graphs/3_c_porovnani.pdf, id=162, 689.57625pt x 463.7325pt>
 File: graphs/3_c_porovnani.pdf Graphic file (type pdf)
 <use graphs/3_c_porovnani.pdf>
 Package pdftex.def Info: graphs/3_c_porovnani.pdf  used on input line 368.
-(pdftex.def)             Requested size: 370.49881pt x 246.55498pt.
+(pdftex.def)             Requested size: 390.0pt x 262.27115pt.
 
 Overfull \hbox (3.10487pt too wide) in paragraph at lines 376--377
 []\T1/cmr/bx/n/12 Vliv ne-li-nea-rity ra-di-ace: \T1/cmr/m/n/12 Kv·li ztrátám vy-za-°o-vá-ním úm¥r-ným £tvrté
  []
 
-[12 <./graphs/3_c_porovnani.pdf>]
-<graphs/3_d_zavislost.pdf, id=185, 547.04375pt x 362.35374pt>
+[12] [13 <./graphs/3_c_porovnani.pdf>]
+<graphs/3_d_zavislost.pdf, id=188, 690.58pt x 459.7175pt>
 File: graphs/3_d_zavislost.pdf Graphic file (type pdf)
 <use graphs/3_d_zavislost.pdf>
 Package pdftex.def Info: graphs/3_d_zavislost.pdf  used on input line 400.
-(pdftex.def)             Requested size: 370.49881pt x 245.41312pt.
- [13] [14 <./graphs/3_d_zavislost.pdf>] [15]
-<graphs/3_e.pdf, id=214, 671.50874pt x 440.64626pt>
+(pdftex.def)             Requested size: 390.0pt x 259.62161pt.
+ [14 <./graphs/3_d_zavislost.pdf>] [15] [16]
+<graphs/3_e.pdf, id=216, 690.58pt x 460.72125pt>
 File: graphs/3_e.pdf Graphic file (type pdf)
 <use graphs/3_e.pdf>
 Package pdftex.def Info: graphs/3_e.pdf  used on input line 486.
-(pdftex.def)             Requested size: 370.49881pt x 243.12268pt.
+(pdftex.def)             Requested size: 390.0pt x 260.18848pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[16]
+[17]
 Overfull \hbox (3.75928pt too wide) in paragraph at lines 496--497
 []\T1/cmr/m/n/12 Frobeniova sta-vová re-pre-zen-tace umoº-¬uje jed-no-du-chý p°e-chod mezi vnit°-
  []
 
-[17 <./graphs/3_e.pdf>] [18]
+[18 <./graphs/3_e.pdf>] [19]
 Overfull \hbox (9.15031pt too wide) in paragraph at lines 566--568
 \T1/cmr/m/n/12 Systém je °i-di-telný, po-zo-ro-va-telný a sta-bilní. Oba po-pisy jsou vstupn¥-výstupn¥
  []
 
-<graphs/3_g_por_pren_odezvy.pdf, id=250, 1165.35374pt x 575.14874pt>
+<graphs/3_g_por_pren_odezvy.pdf, id=253, 725.71124pt x 491.8375pt>
 File: graphs/3_g_por_pren_odezvy.pdf Graphic file (type pdf)
 <use graphs/3_g_por_pren_odezvy.pdf>
 Package pdftex.def Info: graphs/3_g_por_pren_odezvy.pdf  used on input line 571.
-(pdftex.def)             Requested size: 331.50238pt x 163.60315pt.
+(pdftex.def)             Requested size: 390.0pt x 264.31998pt.
 
 Overfull \hbox (9.30188pt too wide) in paragraph at lines 576--576
 []\T1/cmr/bx/n/14.4 Nyquistova a Bo-deho frek-ven£ní cha-rak-te-ris-tiky $\OML/cmm/m/it/14.4 F[]\OT1/cmr/m/n/14.4 (\OML/cmm/m/it/14.4 s\OT1/cmr/m/n/14.4 )$ 
  []
 
-[19 <./graphs/3_g_por_pren_odezvy.pdf>]
-<graphs/3_h_bodeho_diag.pdf, id=279, 673.51625pt x 436.63126pt>
+[20] [21 <./graphs/3_g_por_pren_odezvy.pdf>]
+<graphs/3_h_bodeho_diag.pdf, id=285, 674.52pt x 429.605pt>
 File: graphs/3_h_bodeho_diag.pdf Graphic file (type pdf)
 <use graphs/3_h_bodeho_diag.pdf>
 Package pdftex.def Info: graphs/3_h_bodeho_diag.pdf  used on input line 596.
-(pdftex.def)             Requested size: 312.00119pt x 202.26524pt.
-<graphs/3_h_nyq_diag.pdf, id=280, 691.58376pt x 455.7025pt>
+(pdftex.def)             Requested size: 390.0pt x 248.39755pt.
+<graphs/3_h_nyq_diag.pdf, id=286, 703.62875pt x 461.725pt>
 File: graphs/3_h_nyq_diag.pdf Graphic file (type pdf)
 <use graphs/3_h_nyq_diag.pdf>
 Package pdftex.def Info: graphs/3_h_nyq_diag.pdf  used on input line 603.
-(pdftex.def)             Requested size: 312.00119pt x 205.58572pt.
-<graphs/3_h_u_vs_y.pdf, id=281, 674.52pt x 449.68pt>
+(pdftex.def)             Requested size: 390.0pt x 255.91519pt.
+<graphs/3_h_u_vs_y.pdf, id=287, 774.895pt x 446.66875pt>
 File: graphs/3_h_u_vs_y.pdf Graphic file (type pdf)
 <use graphs/3_h_u_vs_y.pdf>
 Package pdftex.def Info: graphs/3_h_u_vs_y.pdf  used on input line 625.
-(pdftex.def)             Requested size: 390.0pt x 260.00491pt.
+(pdftex.def)             Requested size: 390.0pt x 224.80598pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[20] [21 <./graphs/3_h_bodeho_diag.pdf> <./graphs/3_h_nyq_diag.pdf>] [22 <./graphs/3_h_u_vs_y.pdf>]
+[22 <./graphs/3_h_bodeho_diag.pdf>] [23 <./graphs/3_h_nyq_diag.pdf>] [24 <./graphs/3_h_u_vs_y.pdf>]
 <pic/4_PI_regulacni_smycka.png, id=359, 493.845pt x 388.45125pt>
 File: pic/4_PI_regulacni_smycka.png Graphic file (type png)
 <use pic/4_PI_regulacni_smycka.png>
@@ -745,96 +755,91 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 File: pic/4_model_s_PI_smyckou.png Graphic file (type png)
 <use pic/4_model_s_PI_smyckou.png>
 Package pdftex.def Info: pic/4_model_s_PI_smyckou.png  used on input line 652.
-(pdftex.def)             Requested size: 350.99762pt x 312.22815pt.
+(pdftex.def)             Requested size: 390.0pt x 346.92218pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<graphs/4_a_PI_realny.pdf, id=361, 674.52pt x 428.60126pt>
+<graphs/4_a_PI_realny.pdf, id=361, 694.595pt x 440.64626pt>
 File: graphs/4_a_PI_realny.pdf Graphic file (type pdf)
 <use graphs/4_a_PI_realny.pdf>
 Package pdftex.def Info: graphs/4_a_PI_realny.pdf  used on input line 660.
-(pdftex.def)             Requested size: 350.99762pt x 223.03088pt.
+(pdftex.def)             Requested size: 390.0pt x 247.41914pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[23] [24 <./pic/4_PI_regulacni_smycka.png>] [25 <./pic/4_model_s_PI_smyckou.png>] [26 <./graphs/4_a_PI_realny.pdf>]
-<graphs/5a_simulace.pdf, id=388, 665.48625pt x 428.60126pt>
+[25] [26 <./pic/4_PI_regulacni_smycka.png>] [27 <./pic/4_model_s_PI_smyckou.png>] [28 <./graphs/4_a_PI_realny.pdf>]
+<graphs/5a_simulace.pdf, id=387, 680.5425pt x 440.64626pt>
 File: graphs/5a_simulace.pdf Graphic file (type pdf)
 <use graphs/5a_simulace.pdf>
 Package pdftex.def Info: graphs/5a_simulace.pdf  used on input line 673.
-(pdftex.def)             Requested size: 370.49881pt x 238.62206pt.
- [27
+(pdftex.def)             Requested size: 390.0pt x 252.52243pt.
+ [29
 
  <./graphs/5a_simulace.pdf>]
-<graphs/5a_porovnani.pdf, id=403, 667.49374pt x 435.6275pt>
+<graphs/5a_porovnani.pdf, id=402, 667.49374pt x 435.6275pt>
 File: graphs/5a_porovnani.pdf Graphic file (type pdf)
 <use graphs/5a_porovnani.pdf>
 Package pdftex.def Info: graphs/5a_porovnani.pdf  used on input line 693.
-(pdftex.def)             Requested size: 370.49881pt x 241.8027pt.
+(pdftex.def)             Requested size: 390.0pt x 254.53197pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[28] [29 <./graphs/5a_porovnani.pdf>]
-<graphs/5b_gmk.pdf, id=429, 763.85374pt x 295.1025pt>
+[30] [31 <./graphs/5a_porovnani.pdf>]
+<graphs/5b_gmk.pdf, id=429, 763.85374pt x 356.33125pt>
 File: graphs/5b_gmk.pdf Graphic file (type pdf)
 <use graphs/5b_gmk.pdf>
 Package pdftex.def Info: graphs/5b_gmk.pdf  used on input line 744.
-(pdftex.def)             Requested size: 390.0pt x 150.67139pt.
- [30 <./graphs/5b_gmk.pdf>]
-<graphs/5b_odezva_na_1.pdf, id=446, 679.53876pt x 440.64626pt>
+(pdftex.def)             Requested size: 390.0pt x 181.93314pt.
+ [32 <./graphs/5b_gmk.pdf>]
+<graphs/5b_odezva_na_1.pdf, id=445, 703.62875pt x 466.74374pt>
 File: graphs/5b_odezva_na_1.pdf Graphic file (type pdf)
 <use graphs/5b_odezva_na_1.pdf>
 Package pdftex.def Info: graphs/5b_odezva_na_1.pdf  used on input line 771.
-(pdftex.def)             Requested size: 370.49881pt x 240.24493pt.
+(pdftex.def)             Requested size: 390.0pt x 258.69687pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-
+[33]
 Overfull \hbox (4.51181pt too wide) in paragraph at lines 794--794
 []\T1/cmr/bx/n/12 Porovnání s ex-pe-ri-men-táln¥ na-sta-ve-ným re-gu-lá-to-rem z úkolu
  []
 
-[31] [32 <./graphs/5b_odezva_na_1.pdf>] [33] [34]
-<graphs/5d_sim.pdf, id=485, 674.52pt x 431.6125pt>
+[34 <./graphs/5b_odezva_na_1.pdf>] [35] [36]
+<graphs/5d_sim.pdf, id=485, 691.58376pt x 443.6575pt>
 File: graphs/5d_sim.pdf Graphic file (type pdf)
 <use graphs/5d_sim.pdf>
 Package pdftex.def Info: graphs/5d_sim.pdf  used on input line 899.
-(pdftex.def)             Requested size: 370.49881pt x 237.07806pt.
-<graphs/5d_relne.pdf, id=486, 674.52pt x 431.6125pt>
+(pdftex.def)             Requested size: 390.0pt x 250.19307pt.
+<graphs/5d_relne.pdf, id=486, 695.59875pt x 445.665pt>
 File: graphs/5d_relne.pdf Graphic file (type pdf)
 <use graphs/5d_relne.pdf>
 Package pdftex.def Info: graphs/5d_relne.pdf  used on input line 906.
-(pdftex.def)             Requested size: 370.49881pt x 237.07806pt.
- [35 <./graphs/5d_sim.pdf>] [36 <./graphs/5d_relne.pdf>]
-Overfull \hbox (19.41745pt too wide) in paragraph at lines 922--922
-\T1/cmr/m/it/12 Lab []\T1/cmr/m/n/12 [on-line][]. AP-Mo-ni-tor. [[]cit.[] 2026-11-18]. []Do-stupné z[]: $\T1/cmtt/m/n/12 https : / / apmonitor .
- []
-
-[37
+(pdftex.def)             Requested size: 390.0pt x 249.8699pt.
+ [37 <./graphs/5d_sim.pdf>] [38 <./graphs/5d_relne.pdf>] [39] [40
 
 ] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
-L3 programming layer <2026-01-19>
+L3 programming layer <2021/03/21>
  ***********
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 16280 strings out of 467867
- 293875 string characters out of 5418334
- 1130092 words of memory out of 5000000
- 45002 multiletter control sequences out of 15000+600000
+ 16517 strings out of 467690
+ 298657 string characters out of 5414965
+ 1150050 words of memory out of 10000000
+ 45412 multiletter control sequences out of 15000+600000
  644169 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 63i,12n,66p,1127b,2842s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\marob\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2074.pk><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/marob/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on main.pdf (38 pages, 3453424 bytes).
+ 84i,12n,81p,1310b,2846s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\lukas\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2074.pk><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/lukas/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on main.pdf (41 pages, 3446443 bytes).
 PDF statistics:
- 987 PDF objects out of 1000 (max. 8388607)
+ 989 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  116 words of extra memory for PDF output out of 10000 (max. 10000000)
 

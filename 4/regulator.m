@@ -19,7 +19,7 @@ T_want = 50 + 273.15 % pozadovana teplota, Musi byt v kelvinech !!!!
 %% Spuštění simulace
 P = 15;
 I = 0.05;
-out = sim('mat_model_2_telesa.slx');
+out = sim('mat_model_2_telesa_.slx');
 %% graficke zpracovani
 close all;
 figure(1);

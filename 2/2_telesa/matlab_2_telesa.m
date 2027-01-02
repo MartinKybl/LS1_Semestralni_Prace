@@ -1,8 +1,8 @@
 %% definice konstant
-T_poc = 23 + 273.15;
+T_poc = 21 + 273.15;
 m = 0.004; %hmotnost
 c_p = 500; %tep. kapacita.
-T_ok = 23 + 273.15; %musi byt v kelvinech
+T_ok = 21 + 273.15; %musi byt v kelvinech
 
 A = 7e-4; %ploacha
 A_int = 12e-4-A; %interakční plocha
