@@ -91,25 +91,35 @@ fprintf('Max |y_f - y_tf| = %.2e\n', max(abs(err_f)));
 fprintf('Max |y_j - y_tf| = %.2e\n', max(abs(err_j)));
 
 %Graf porovnání odezev + rozdílový graf
-figure;
-subplot(2,1,1);
-plot(t, y_tf, 'b-',  'LineWidth', 2.5); hold on;
-plot(t, y_f,  'r--', 'LineWidth', 1.8);
-plot(t, y_j,  ':',   'Color', [0 0.6 0], 'LineWidth', 2.0);
-grid on;
-xlabel('t [s]');
-ylabel('g(t)');
-title('Porovnání přechodové odezvy všech tří reprezentací');
-legend('Přenos F_1(s)', 'Frobeniova forma', 'Jordanova forma', 'Location', 'southeast');
+% Menší okno = větší osy, popisky i legenda v poměru ke grafu
+fig = figure('Color', 'w', 'Units', 'centimeters', 'Position', [5 5 14 11.5]);
 
-subplot(2,1,2);
+ax1 = subplot(2,1,1);
+plot(t, y_tf, 'b-',  'LineWidth', 2.2); hold on;
+plot(t, y_f,  'r--', 'LineWidth', 1.6);
+plot(t, y_j,  ':',   'Color', [0 0.6 0], 'LineWidth', 1.8);
+grid on;
+set(ax1, 'Color', 'w', 'XColor', 'k', 'YColor', 'k', ...
+    'GridColor', [0.15 0.15 0.15], 'GridAlpha', 0.15, ...
+    'FontSize', 10.5);
+xlabel('t [s]', 'Color', 'k', 'FontSize', 12);
+ylabel('g(t)', 'Color', 'k', 'FontSize', 12);
+title('Porovnání přechodové odezvy všech tří reprezentací', 'Color', 'k', 'FontSize', 11.5);
+lgd1 = legend('Přenos F_1(s)', 'Frobeniova forma', 'Jordanova forma', 'Location', 'southeast');
+set(lgd1, 'Color', 'w', 'TextColor', 'k', 'EdgeColor', 'k', 'FontSize', 10);
+
+ax2 = subplot(2,1,2);
 plot(t, err_f, 'r-',  'LineWidth', 1.2); hold on;
 plot(t, err_j, '--',  'Color', [0 0.6 0], 'LineWidth', 1.2);
 grid on;
-xlabel('t [s]');
-ylabel('Odchylka');
-title('Rozdíl oproti přenosové funkci F_1(s)');
-legend('y_f - y_{tf}', 'y_j - y_{tf}', 'Location', 'best');
+set(ax2, 'Color', 'w', 'XColor', 'k', 'YColor', 'k', ...
+    'GridColor', [0.15 0.15 0.15], 'GridAlpha', 0.15, ...
+    'FontSize', 10.5);
+xlabel('t [s]', 'Color', 'k', 'FontSize', 12);
+ylabel('Odchylka', 'Color', 'k', 'FontSize', 12);
+title('Rozdíl oproti přenosové funkci F_1(s)', 'Color', 'k', 'FontSize', 11.5);
+lgd2 = legend('y_f - y_{tf}', 'y_j - y_{tf}', 'Location', 'best');
+set(lgd2, 'Color', 'w', 'TextColor', 'k', 'EdgeColor', 'k', 'FontSize', 10);
 %% 3.h
 %Bodeho
 omega = [1e-3, 1e-2, 1e-1, 1]; %dobre vybrane frekvence

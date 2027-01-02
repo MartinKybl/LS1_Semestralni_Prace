@@ -161,6 +161,17 @@ model_name = 'mat_model_2_telesa_1';
 fprintf('Použitý model: %s\n', which([model_name, '.slx']));
 out = sim(model_name, 'StopTime', num2str(N));
 
+q1_min = min(out.Q_in_out_1.Data);
+q1_max = max(out.Q_in_out_1.Data);
+
+if abs(q1_min - Q1_skok) < 0.5 && abs(q1_max - Q10) < 0.5
+    save('mereni_5a.mat', 'out', '-append');
+    fprintf('OK: Q1_sim odpovídá %.0f / %.0f %%, nový out uložen do mereni_5a.mat.\n', Q1_skok, Q10);
+else
+    warning('Q1_sim (%.1f / %.1f %%) nesedí s %.0f / %.0f %%! Zkontroluj bloky Step/Step3/Subtract3 v %s.slx a soubor ulož (Ctrl+S).', ...
+        q1_min, q1_max, Q1_skok, Q10, model_name);
+end
+
 if abs(q1_min - Q1_skok) < 0.5 && abs(q1_max - Q10) < 0.5
     save('mereni_5a.mat', 'out', '-append');
     fprintf('OK: Q1_sim odpovídá %.0f / %.0f %%, nový out uložen do mereni_5a.mat.\n', Q1_skok, Q10);
