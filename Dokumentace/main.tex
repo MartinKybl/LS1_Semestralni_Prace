@@ -881,7 +881,14 @@ Po dosazení vypočítaných hodnot do vztahu \ref{eq:max_tau}.
 \begin{equation*}
     \tau_{\text{d,max}} = \frac{\gamma_{\text{rad}}}{\omega_0} = \frac{0,84}{1,09\cdot 10^-2} \approx 77,1 \text{s}
 \end{equation*}
-
+Průběh simulace odezvy regulovaného systému s dopravním zpožděním $\tau_{\text{d,max}}=77,1 \text{s}$ je vyobrazen na obrázku \ref{g:5_c}.
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\textwidth]{graphs/5_c.pdf}
+    \caption{Průběh simulace odezvy regulovaného systému s dopravním zpožděním $\tau_{\text{d,max}}=77,1 \text{s}$}
+    \label{g:5_c}
+\end{figure}
+\newpage
 \subsection{Porovnání PI regulátorů}
 Abychom mohli oba regulátory porovnat, otestovali jsme je za stejných podmínek v okolí pracovního bodu ($Q_{10} = 60\,\%$, $Q_{20} = 80\,\%$, $T_{10} = 84{,}26\,^\circ\mathrm{C}$). Experimentální regulátor z úkolu~4a ($r_p = 15$, $r_i = 0{,}05$) i navržený regulátor z úkolu~\ref{sbsc:5b} ($r_p = 1{,}8070$, $r_i = 0{,}02195$).
 
@@ -917,6 +924,6 @@ Stejný průběh jsme otestovali jak na reálném systému tak i na simulacích.
 \end{itemize}
 
 Z grafů můžeme vidět, že oba regulátory dokázali reagovat na požadované teploty, výkyvy i poruchy. Regulátor~4a je rychlejší a lépe tlumí vliv druhého topení, ale jeho nevýhodou jsou obrosvké skokové změny výkonu a velké kolísání způsobeného šumem z čidla. Regulátor~5b reaguje na změny pomaleji, ale zato s větší plynulostí.
-\clearpage
+
 \printbibliography
 \end{document}

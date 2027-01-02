@@ -139,7 +139,7 @@ for i=1:4
     hold on;
     plot(time, y, 'r', 'LineWidth', 1.5);
     grid on;
-    title(['\omega_' num2str(i) ' = ' num2str(w) ' rad/s']);
+    title(['\omega_' num2str(i) ' = ' num2str(w) ' rad/s'],"Fontsize",15);
     xlabel('t [s]'); ylabel('u(t), y(t)');
     if i == 1
         legend('Vstup u(t)', 'Výstup y(t)');
@@ -153,11 +153,16 @@ faze   = [-8.85, -52.16, -84.82, -89.48];
 figure(1);
 [mag,faz,w_out] = bode(F1);
 subplot(2,1,1);
+osy_font = 15;
+title_font = osy_font + 3;
 
 semilogx(w_out,20 * log10(squeeze(mag)))
 hold on;
 grid on;
-scatter(omega,amp_dB,"red","+","SizeData",100,"LineWidth",1.2)
+scatter(omega,amp_dB,"red","+","SizeData",100,"LineWidth",1.3)
+ylabel("Amplituda [dB]","Fontsize",osy_font)
+title("LAFCH","Fontsize",15)
+set(gca, 'FontSize', 13);
 hold off;
 
 subplot(2,1,2);
@@ -166,16 +171,28 @@ semilogx(w_out,squeeze(faz))
 hold on;
 grid on;
 scatter(omega,faze,"red","+","SizeData",100,"LineWidth",1.2)
+ylabel("Fáze [deg]","Fontsize",osy_font)
+xlabel("\omega [rad\cdot s^{-1}]","Fontsize",osy_font)
+title("LFFCH","Fontsize",title_font)
+set(gca, 'FontSize', 13);
 hold off;
 %% Nyquist
-figure(2);
-grid on;
-A    = [0.6559, 0.3660, 0.0497, 0.0050];
-faze = [-8.85, -52.16, -84.82, -89.48];
+figure(2); clf;
 
-Re = A .* cosd(faze);
-Im = A .* sind(faze);
+% Vykreslení přes nyquistplot s uložením handle 'h'
+h = nyquistplot(F1);
+hold on; grid on;
 
-figure;
-nyquist(F1); hold on; grid on;
-plot(Re, Im, 'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r');
+% Vykreslení červených bodů do stejného grafu
+plot(Re, Im, "ro", "MarkerSize", 8, "MarkerFaceColor", "r");
+
+% Úprava fontů a popisků přímo přes možnosti nyquistplotu
+opts = getoptions(h);
+opts.TickLabel.FontSize = 14;   % Čísla na osách (Re i Im)
+opts.XLabel.FontSize = 15;      % Popisek osy X
+opts.YLabel.FontSize = 15;      % Popisek osy Y
+opts.Title.FontSize = 18;       % Nadpis grafu
+opts.XLabel.String = "Re";      % Vlastní text osy X
+opts.YLabel.String = "Im";      % Vlastní text osy Y
+opts.Title.String = "Nyquistův diagram"; % Vlastní nadpis
+setoptions(h, opts);
