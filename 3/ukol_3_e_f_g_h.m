@@ -17,7 +17,7 @@ F_tf = tf(sys);
 F1_tf = F_tf(1);
 F2_tf = F_tf(2);
 
-% Výpis nul, pólů a statického zesílení
+% nuly, poly a stat zes
 zpk(F1_tf), dcgain(F1_tf)
 zpk(F2_tf), dcgain(F2_tf)
 
@@ -78,20 +78,19 @@ sys_f  = ss(A_f, B_f, C_f, D_f); % Frobeniova forma
 sys_j  = ss(A_j, B_j, C_j, D_j);% Jordanova forma
 sys_tf = tf([0.005, 4.55e-5], [1, 0.0182, 6.837e-5]);% Přenos F1(s)
 
-%Časový vektor a simulace odezvy na jednotkový skok
+%Časový vektor
 t = 0:1:1000;
 y_tf = step(sys_tf, t);
 y_f  = step(sys_f, t);
 y_j  = step(sys_j, t);
 
-%Výpočet a výpis maximálních odchylek
+%výpis maximálních odchylek
 err_f = y_f - y_tf;
 err_j = y_j - y_tf;
 fprintf('Max |y_f - y_tf| = %.2e\n', max(abs(err_f)));
 fprintf('Max |y_j - y_tf| = %.2e\n', max(abs(err_j)));
 
-%Graf porovnání odezev + rozdílový graf
-% Menší okno = větší osy, popisky i legenda v poměru ke grafu
+%porovnani odezev a rozdilovy graf
 fig = figure('Color', 'w', 'Units', 'centimeters', 'Position', [5 5 14 11.5]);
 
 ax1 = subplot(2,1,1);
@@ -179,20 +178,20 @@ hold off;
 %% Nyquist
 figure(2); clf;
 
-% Vykreslení přes nyquistplot s uložením handle 'h'
+
 h = nyquistplot(F1);
 hold on; grid on;
 
-% Vykreslení červených bodů do stejného grafu
+
 plot(Re, Im, "ro", "MarkerSize", 8, "MarkerFaceColor", "r");
 
-% Úprava fontů a popisků přímo přes možnosti nyquistplotu
+
 opts = getoptions(h);
-opts.TickLabel.FontSize = 14;   % Čísla na osách (Re i Im)
-opts.XLabel.FontSize = 15;      % Popisek osy X
-opts.YLabel.FontSize = 15;      % Popisek osy Y
-opts.Title.FontSize = 18;       % Nadpis grafu
-opts.XLabel.String = "Re";      % Vlastní text osy X
-opts.YLabel.String = "Im";      % Vlastní text osy Y
-opts.Title.String = "Nyquistův diagram"; % Vlastní nadpis
+opts.TickLabel.FontSize = 14;  
+opts.XLabel.FontSize = 15;      
+opts.YLabel.FontSize = 15;      
+opts.Title.FontSize = 18;       
+opts.XLabel.String = "Re";      
+opts.YLabel.String = "Im";      
+opts.Title.String = "Nyquistův diagram"; 
 setoptions(h, opts);

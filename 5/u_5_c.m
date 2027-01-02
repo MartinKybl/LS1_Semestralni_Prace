@@ -27,11 +27,11 @@ plot(a.tempout.Time, a.tempout.Data, 'LineWidth', 1.5);
 plot(a.Q_out.Time, a.Q_out.Data, 'LineWidth', 1.5);
 grid on;
 
-% Popisky os a titulek
+
 xlabel('Čas [s]', 'FontSize', 15);
 ylabel('Teplota [deg], Výkon [%]', 'FontSize', 15);
 title('Odezva uzavřené smyčky na mezi stability (\tau_{d,max} = 77,1 s)', 'FontSize', 17);
 legend("Teplota [deg]","Výkon [%]",'FontSize', 15)
 set(gca, 'FontSize', 13);
-% Rozumné ohraničení osy X podle délky simulace
+
 xlim([0 max(a.tempout.Time)]);
