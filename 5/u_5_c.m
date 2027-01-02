@@ -18,3 +18,19 @@ F_o = F_R * F_P2D;
 Pm %fazova bezpecnost ve stupnich
 Wcp %prusecikova frekvence s jednotkovou kruznici :)
 %% simulace :)
+%soubor u_5_c_sim simulink
+a = sim("u_5_c_sim.slx")
+%%
+figure('Color', 'w');
+hold on
+plot(a.tempout.Time, a.tempout.Data, 'LineWidth', 1.5);
+plot(a.Q_out.Time, a.Q_out.Data, 'LineWidth', 1.5);
+grid on;
+
+% Popisky os a titulek
+xlabel('Čas t [s]', 'FontSize', 15);
+ylabel('Výstup y(t) [-]', 'FontSize', 15);
+title('Odezva uzavřené smyčky na mezi stability (\tau_{d,max} = 77,1 s)', 'FontSize', 17);
+legend("Teplota [deg]","Výkon [%]")
+% Rozumné ohraničení osy X podle délky simulace
+xlim([0 max(a.tempout.Time)]);
